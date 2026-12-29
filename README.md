@@ -8,6 +8,9 @@ value, with an error of order d^(-1/5) in every volume. The same holds for the g
 Kogut-Susskind Hamiltonian. Mean field theory is also proved for higher form gauge fields, and for
 interactions on linear hypergraphs of large degree.
 
+Mean field theory and its expansion in 1/d for lattice gauge theory go back to Balian, Drouffe and Itzykson; the
+review of Drouffe and Zuber predicts a first order transition for large d. References are in the paper.
+
 - `main.tex`, `mean-field-theory-for-lattice-gauge-theory.pdf`: the paper; figures are in `fig/`.
 - `code/check.py`: exact partition functions of Z_2 and Z_3 gauge theory on small boxes.
 - `code/bounds.py`: the one-plaquette and mean field bounds.
