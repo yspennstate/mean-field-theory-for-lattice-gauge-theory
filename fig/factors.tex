@@ -1,0 +1,16 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\node[circle,draw,thick] (v0) at (1.556,1.556) {$y_1$};
+\node[circle,draw,thick] (v1) at (-1.556,1.556) {$y_2$};
+\node[circle,draw,thick] (v2) at (-1.556,-1.556) {$y_3$};
+\node[circle,draw,thick] (v3) at (1.556,-1.556) {$y_4$};
+\draw[thick] (v0) -- node[pos=0.33,fill=white,inner sep=1pt] {$F_{12}$} (v1);
+\draw[thick] (v0) -- node[pos=0.33,fill=white,inner sep=1pt] {$F_{13}$} (v2);
+\draw[thick] (v0) -- node[pos=0.33,fill=white,inner sep=1pt] {$F_{14}$} (v3);
+\draw[thick] (v1) -- node[pos=0.33,fill=white,inner sep=1pt] {$F_{23}$} (v2);
+\draw[thick] (v1) -- node[pos=0.33,fill=white,inner sep=1pt] {$F_{24}$} (v3);
+\draw[thick] (v2) -- node[pos=0.33,fill=white,inner sep=1pt] {$F_{34}$} (v3);
+\end{tikzpicture}
+\caption{The shape of the integrand for $d=4$: the variable $y_k$ collects all links in direction $k$, and each factor $F_{ij}$ depends on two of them. Every variable lies in $d-1$ factors, which is the exponent in the inequality.}\label{fig:factors}
+\end{figure}

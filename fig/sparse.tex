@@ -1,0 +1,17 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.62]
+\draw[gray!45] (0,0) grid (12,7);
+\foreach \x/\y in {1/1,6/1,1/6,6/6} {
+  \draw[blue,line width=1.1pt] (\x,\y) -- (\x,\y+1) -- (\x+1,\y+1) -- (\x+1,\y);
+  \draw[blue,line width=1.1pt] (\x,\y) -- (\x,\y-1) -- (\x+1,\y-1) -- (\x+1,\y);
+  \draw[red,line width=2.4pt] (\x,\y) -- (\x+1,\y);
+  \fill (\x,\y) circle (2.2pt);
+}
+\draw[<->] (1,-0.45) -- (6,-0.45) node[midway,below] {$5$};
+\draw[->] (12.4,0) -- (13.6,0) node[right] {$1$};
+\draw[->] (12.4,0) -- (12.4,1.2) node[above] {$k$};
+\end{tikzpicture}
+\caption{The proof of Theorem~\ref{thm:strict} in one plane. The chosen links (red) are $5$ sites apart. The blue links belong to $N(w)$; no plaquette reaches from one blue group to another, so the gains at different links are independent.}
+\label{fig:sparse}
+\end{figure}

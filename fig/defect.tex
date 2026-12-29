@@ -1,0 +1,29 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\draw[gray] (0,0) rectangle (7.6,4.8);
+\draw (0.000,0) -- ++(0,-0.08) node[below] {2};
+\draw (1.520,0) -- ++(0,-0.08) node[below] {4};
+\draw (3.040,0) -- ++(0,-0.08) node[below] {6};
+\draw (4.560,0) -- ++(0,-0.08) node[below] {8};
+\draw (6.080,0) -- ++(0,-0.08) node[below] {10};
+\draw (7.600,0) -- ++(0,-0.08) node[below] {12};
+\draw (0,0.480) -- ++(-0.08,0) node[left] {0.6};
+\draw (0,1.440) -- ++(-0.08,0) node[left] {0.8};
+\draw (0,2.400) -- ++(-0.08,0) node[left] {1};
+\draw (0,3.360) -- ++(-0.08,0) node[left] {1.2};
+\draw (0,4.320) -- ++(-0.08,0) node[left] {1.4};
+\node at (3.80,-0.75) {$d$};
+\node[rotate=90] at (-1.15,2.40) {$\lim\,(c-q_d(c))$};
+\begin{scope}\clip (0,0) rectangle (7.6,4.8);
+\draw[thick] (0.000,0.927) -- (0.760,2.036) -- (1.520,2.591) -- (2.280,2.923) -- (3.040,3.145) -- (3.800,3.304) -- (4.560,3.422) -- (5.320,3.515) -- (6.080,3.589) -- (6.840,3.649) -- (7.600,3.700);
+\draw[thick,dashed] (0.000,4.254) -- (0.760,4.254) -- (1.520,4.254) -- (2.280,4.254) -- (3.040,4.254) -- (3.800,4.254) -- (4.560,4.254) -- (5.320,4.254) -- (6.080,4.254) -- (6.840,4.254) -- (7.600,4.254);
+\fill (0.000,0.927) circle (1.7pt);
+\end{scope}
+\draw[thick] (7.85,4.55) -- ++(0.55,0) node[right] {$(2-2/d)\ln2$};
+\draw[thick,dashed] (7.85,4.15) -- ++(0.55,0) node[right] {mean field};
+\fill (8.15,3.75) circle (1.7pt);
+\node[right] at (8.40,3.75) {$d=2$, exact};
+\end{tikzpicture}
+\caption{Weak coupling, Proposition~\ref{prop:weak} for $\mathbb Z_2$. The limit of $c-q_{d,L}(c)$ as $c\to\infty$ and then $L\to\infty$ is $(2-2/d)\ln2$. It rises from $\ln2$ at $d=2$ towards $2\ln2$, which is what mean field theory gives, as Theorem~\ref{thm:mono} requires. The circle is $c-\ln z(c)$ at $c=30$.}\label{fig:defect}
+\end{figure}

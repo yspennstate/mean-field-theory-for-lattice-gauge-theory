@@ -1,0 +1,763 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,lmodern,array,booktabs,longtable,tikz}
+\usepackage[section]{placeins}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Mean field theory is exact for lattice gauge theory in high dimensions},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\doi}[1]{doi:\href{https://doi.org/#1}{#1}}
+\emergencystretch=3em
+\raggedbottom
+
+\makeatletter\def\@settitle{\begin{center}\LARGE\bfseries\@title\end{center}}\makeatother
+\title[Mean f{\kern0pt}ield theory for lattice gauge theory]{Mean f{\kern0pt}ield theory is exact for lattice gauge theory in high dimensions}
+\author[]{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\subjclass[2020]{Primary 81T13; Secondary 81T25, 82B20, 26D15}
+\keywords{lattice gauge theory, Wilson action, Kogut--Susskind Hamiltonian, H\"older inequality, mean field, Gross--Witten--Wadia}
+
+\date{December 29, 2026}
+\pagestyle{plain}
+
+\begin{document}
+
+\begin{abstract}
+Take Wilson's lattice gauge theory in $d$ dimensions with any compact group, and hold $c=(d-1)\beta$ fixed. We prove that the suitably normalised logarithm of the partition function decreases strictly as $d$ grows, uniformly in the volume, and converges to the mean field value, with an error of order $d^{-1/5}$ on periodic lattices of even side at least $4$. The normalised ground energy of the Kogut--Susskind Hamiltonian increases strictly, and the ground energy per link converges to that of the best product state. So in high dimensions the average plaquette rises from near zero to a positive value across an arbitrarily narrow window of couplings. Monotonicity comes from H\"older's inequality applied to the plaquettes sorted by planes, and convergence from pinning a small random set of links. The same argument gives mean field theory for higher form gauge fields.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The theory}
+Let\phantomsection\label{def:G} $G$ be a compact group with Haar probability measure $dg$, and let $\phi\colon G\to\mathbb R$ be a continuous function with $\phi(hgh^{-1})=\phi(g)=\phi(g^{-1})$. The main example is $\phi=\mathrm{Re}\,\tr R/\dim R$ for a unitary representation $R$ of $G$, which gives Wilson's action. Let\phantomsection\label{def:box} $d\ge2$ and $L\ge2$, and let $\Lambda=\{0,\dots,L-1\}^d$, either with open boundary or with opposite faces identified. An\phantomsection\label{def:U} element $U_{x,k}\in G$ sits on the link from the site $x$ in the direction $k$. A plaquette $p$ in the directions $i<j$ at the site $x$ carries the product
+\[
+U_p=U_{x,i}\,U_{x+e_i,j}\,U_{x+e_j,i}^{-1}\,U_{x,j}^{-1}.
+\]
+Write\phantomsection\label{def:Z} $P_d$ for the number of plaquettes (Figure~\ref{fig:lattice}). Wilson's partition function \cite{Wilson} at coupling $\beta$ is
+\[
+Z_{d,L}(\beta)=\int\exp\Bigl(\beta\sum_p\phi(U_p)\Bigr)\prod_{x,k}dU_{x,k},
+\]
+and the one-plaquette integral is $z(\beta)=\int_Ge^{\beta\phi(g)}\,dg$. The\phantomsection\label{def:q} quantity that will be monotone is
+\[
+q_{d,L}(c)=\frac{d-1}{P_d}\ln Z_{d,L}\Bigl(\frac{c}{d-1}\Bigr).
+\]
+The\phantomsection\label{def:c} scaling $\beta=c/(d-1)$ is that of mean field theory: a link lies in $2(d-1)$ plaquettes.
+
+\input{fig/lattice.tex}
+
+\subsection{Results}
+\begin{thm}\label{thm:mono}
+Let $2\le m<d$, let $L\ge2$, and let $c$ be real. With either boundary condition,
+\[
+q_{d,L}(c)\le q_{m,L}(c).
+\]
+\end{thm}
+
+With open boundary the plaquette variables of a two-dimensional box are independent, so $q_{2,L}(c)=\ln z(c)$ for every $L$. In terms of $\beta$,
+\begin{equation}\label{eq:planes}
+\ln Z_{d,L}(\beta)\le\frac{P_d}{d-1}\,\ln z\bigl((d-1)\beta\bigr).
+\end{equation}
+Here the boundary is open, or the volume infinite; on a periodic two-dimensional box the plaquette variables are not independent (for $\mathbb Z_2$ one has $Z_{2,L}=\cosh^{P_2}\beta\,(1+\tanh^{P_2}\beta)>z^{P_2}$ when $\beta>0$). The free energy of every lattice gauge theory in every dimension is bounded by one integral over the group (Figure~\ref{fig:onep}). Since $\ln z$ is convex and vanishes at $0$, the right side is at most $P_d\,\beta\max\phi$, and it is at most what H\"older's inequality gives when it is applied plaquette by plaquette, $P_d\ln z(2(d-1)\beta)/(2(d-1))$ (on the periodic lattice; Figure~\ref{fig:older}). It is not the best bound in every regime: for $d>2$ and large $c$, discarding plaquettes gives a smaller one (Section~\ref{sec:drop}).
+
+The inequality of Theorem~\ref{thm:mono} is strict, and it stays strict in infinite volume.
+
+\begin{thm}\label{thm:strict}
+Suppose that $\phi$ is not constant and that $c\ne0$, and let $2\le m<d$. There is a number $\eta>0$, which depends on $d$, $m$, $c$, $G$ and $\phi$ and not on $L$, such that with either boundary condition and every $L\ge2$
+\[
+q_{d,L}(c)\le q_{m,L}(c)-\eta .
+\]
+\end{thm}
+
+Our\phantomsection\label{def:rho} second result is that the other end of this chain of inequalities is mean field theory. Let $\phi=\mathrm{Re}\,\tr R/\dim R$. For a probability measure $\rho$ on $G$ put $\hat\rho=\int R\,d\rho$, write $\mathrm{KL}(\rho)=\int\ln(d\rho/dg)\,d\rho$ for its entropy relative to Haar measure, and let
+\[
+\mathrm{MF}(c)=\sup_\rho\Bigl(c\,x(\rho)-2\,\mathrm{KL}(\rho)\Bigr),\qquad x(\rho)=\frac{\tr(\hat\rho^*\hat\rho\,\hat\rho^*\hat\rho)}{\dim R}.
+\]
+
+\begin{thm}\label{thm:mfx}
+Let $c\ge0$, let $L\ge4$ be even, and take the periodic box. For every $d\ge2$,
+\[
+\mathrm{MF}(c)\le q_{d,L}(c)\le\mathrm{MF}(c)+\frac{4c+24c^{3/2}}{(d-1)^{1/5}} .
+\]
+\end{thm}
+
+The bounds do not depend on the volume, on the group or on the representation. The limit $q_d(c)=\lim_{L\to\infty}q_{d,L}(c)$ exists and does not depend on the boundary condition \cite{Seiler}. So (Figure~\ref{fig:chain})
+\[
+\ln z(c)=q_2(c)\ge q_3(c)\ge q_4(c)\ge\dots,\qquad\lim_{d\to\infty}q_d(c)=\mathrm{MF}(c).
+\]
+
+For $c>0$ and a representation $R$ which is not trivial, Theorem~\ref{thm:strict} makes every inequality in this chain strict, since $\eta$ does not depend on $L$. So $q_d(c)>\mathrm{MF}(c)$ for every finite $d$: the mean field value is approached and never reached.
+
+\begin{cor}\label{cor:first}
+Suppose that $R$ contains no invariant vector, and let $u_{d,L}(\beta)$ be the mean of $\phi(U_p)$ on the periodic box of even side $L\ge4$. There is a number $c_*\ge1$ such that, uniformly in $L$,
+\[
+\begin{aligned}
+\lim_{d\to\infty}u_{d,L}\bigl(c/(d-1)\bigr)&=0&&(0\le c<c_*),\\
+\liminf_{d\to\infty}u_{d,L}\bigl(c/(d-1)\bigr)&\ge c^{-2}&&(c>c_*).
+\end{aligned}
+\]
+\end{cor}
+
+So for large $d$ the average plaquette goes from near $0$ to at least about $c_*^{-2}$ inside any small window around $c_*$, and the limit of $q_d$ has the first order transition which mean field theory predicts.
+
+A\phantomsection\label{def:mf} simpler lower bound, which we use for the figures, comes from measures whose density is a function of $\phi$. Put
+\[
+m(t)=\frac{d}{dt}\ln z(t),\qquad \mathrm{mf}(c)=\sup_{t\ge0}\Bigl(c\,m(t)^4-2\bigl(t\,m(t)-\ln z(t)\bigr)\Bigr).
+\]
+Then $\mathrm{mf}\le\mathrm{MF}$, with equality for $\mathbb Z_2$, $U(1)$ and $SU(2)$ in their basic representations (Section~\ref{sec:mf}). Figures~\ref{fig:sand_z2}--\ref{fig:sand_un} show the window between $\ln z$ and $\mathrm{mf}$.
+
+For\phantomsection\label{def:H} the Hamiltonian theory of Kogut and Susskind \cite{KS} let $G$ be a compact connected Lie group and $C\ge0$ its Casimir operator, acting on functions on $G$ (for a finite group, $C$ is the generator of a random walk whose steps generate $G$ and have a symmetric and conjugation invariant law). Let $h>0$ and
+\[
+H_{d,L}(h,\beta)=\frac h2\sum_{x,k}C_{x,k}+\beta\sum_p\bigl(1-\phi(U_p)\bigr)
+\]
+on $L^2(G^{\rm links})$, with ground energy $E_{d,L}(h,\beta)$. We\phantomsection\label{def:tr} write $\Tr$ for the trace on this space.
+
+\begin{thm}\label{thm:ham}
+Let $2\le m<d$, let $L\ge2$, $c\ge0$ and $T>0$. With either boundary condition:
+\begin{enumerate}
+\item[(a)] $\displaystyle\frac{d-1}{P_d}E_{d,L}\Bigl(h,\frac{c}{d-1}\Bigr)\ge\frac{m-1}{P_m}E_{m,L}\Bigl(h,\frac{c}{m-1}\Bigr)$;
+\item[(b)] $\displaystyle\frac{d-1}{P_d}\ln\Tr e^{-H_{d,L}(h,c/(d-1))/T}\le\frac{m-1}{P_m}\ln\Tr e^{-H_{m,L}(h,c/(m-1))/T}$.
+\end{enumerate}
+\end{thm}
+
+On the periodic lattice there are $(d-1)/2$ plaquettes to a link, so (a) says that the ground energy per link, $e_{d,L}(\beta)=E_{d,L}(h,\beta)/(dL^d)$, satisfies that $e_{d,L}(c/(d-1))$ does not decrease with $d$. Its limit is again given by mean field theory. For\phantomsection\label{def:emf} a unit vector $f\in L^2(G)$ let $x_f=x(|f|^2dg)$, and let
+\[
+e_{\rm MF}(c)=\inf_{\|f\|=1}\Bigl(\frac h2\langle f,Cf\rangle+\frac c2\bigl(1-x_f\bigr)\Bigr).
+\]
+
+Both inequalities are strict, again uniformly in the volume.
+
+\begin{thm}\label{thm:hamstrict}
+Suppose that $\phi$ is not constant and that $c>0$, and let $2\le m<d$. There is a number $\eta>0$, which depends on $d$, $m$, $c$, $h$, $G$ and $\phi$ and not on $L$, such that with either boundary condition and every $L\ge2$:
+\begin{enumerate}
+\item[(a)] $\displaystyle\frac{d-1}{P_d}E_{d,L}\Bigl(h,\frac{c}{d-1}\Bigr)\ge\frac{m-1}{P_m}E_{m,L}\Bigl(h,\frac{c}{m-1}\Bigr)+\eta$;
+\item[(b)] if $0<T\le1$, then
+\[
+\frac{d-1}{P_d}\ln\Tr e^{-H_{d,L}(h,c/(d-1))/T}\le\frac{m-1}{P_m}\ln\Tr e^{-H_{m,L}(h,c/(m-1))/T}-\frac\eta T.
+\]
+\end{enumerate}
+\end{thm}
+
+\begin{thm}\label{thm:hammf}
+Let $c\ge0$, let $L\ge4$ be even, and take the periodic box. Put $C_1=6c+12c^{3/2}+2\ln\Tr_{L^2(G)}e^{-hC/2}$. For every $d\ge2$,
+\[
+e_{\rm MF}(c)-\frac{C_1}{(d-1)^{2/15}}\le e_{d,L}\Bigl(\frac{c}{d-1}\Bigr)\le e_{\rm MF}(c).
+\]
+\end{thm}
+
+On the periodic lattice $(d-1)E_{d,L}/P_d$ is twice the ground energy per link $e_{d,L}$. So by Theorem~\ref{thm:hamstrict} the number $e_{d,L}(c/(d-1))$ grows with $d$ by a definite amount, and for even $L\ge4$ and $c>0$ it stays at least $\eta/2$ below $e_{\rm MF}(c)$, where $\eta$ belongs to the pair $d+1$, $d$.
+
+
+So the ground energy per link of Kogut and Susskind's Hamiltonian rises with the dimension, from its value in $2+1$ dimensions, to the energy of the best product state.
+
+The\phantomsection\label{def:p} argument does not use that the variables sit on links. Let $p\ge0$, put a variable on every $p$-dimensional cell of the box, and let the action be $\beta\sum\phi$ over the $(p+1)$-dimensional cells, where $\phi$ is evaluated at the oriented product of the variables on the faces; for $p\ge2$ let $G$ be abelian. So $p=0$ is a spin system with nearest neighbour couplings, $p=1$ is the gauge theory above, and $p\ge2$ are higher form gauge fields. Let $Z^{(p)}_{d,L}$ be the partition function and $P^{(p)}_d$ the number of $(p+1)$-cells.
+
+\begin{thm}\label{thm:forms}
+Let $p+1\le m<d$. With either boundary condition,
+\[
+\frac{d-p}{P^{(p)}_d}\ln Z^{(p)}_{d,L}\Bigl(\frac{c}{d-p}\Bigr)\le\frac{m-p}{P^{(p)}_m}\ln Z^{(p)}_{m,L}\Bigl(\frac{c}{m-p}\Bigr),
+\]
+and with open boundary and $m=p+1$ the right side is $\ln z(c)$.
+\end{thm}
+
+Theorem~\ref{thm:mono} is the case $p=1$. For $p=0$ and $m=1$ this is the familiar use of H\"older's inequality to bound a spin system in $d$ dimensions by a chain with $d$ times the coupling.
+
+The results, and where they are proved:
+\begin{center}
+\begin{tabular}{@{}lp{0.58\textwidth}l@{}}
+\toprule
+statement & content & proof\\
+\midrule
+Theorem~\ref{thm:mono} & $q_{d,L}(c)$ does not increase with $d$ & \S\ref{sec:proof}\\
+Theorem~\ref{thm:strict} & the decrease is strict, uniformly in $L$ & \S\ref{sec:proof}\\
+Theorem~\ref{thm:forms} & the same for spins and higher forms & \S\ref{sec:proof}\\
+Theorem~\ref{thm:mfx} & $\mathrm{MF}(c)\le q_{d,L}(c)\le\mathrm{MF}(c)+O(d^{-1/5})$ & \S\ref{sec:mf}\\
+Corollary~\ref{cor:first} & the average plaquette jumps for large $d$ & \S\ref{sec:mf}\\
+Theorem~\ref{thm:ham} & ground energy and free energy of the Hamiltonian are monotone & \S\ref{sec:ham}\\
+Theorem~\ref{thm:hamstrict} & the same, strictly and uniformly in $L$ & \S\ref{sec:ham}\\
+Theorem~\ref{thm:hammf} & the ground energy per link tends to $e_{\rm MF}(c)$ & \S\ref{sec:ham}\\
+Theorem~\ref{thm:mfforms} & mean field theory for spins and higher forms & \S\ref{sec:hyper}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{What was known}
+Mean field theory and its $1/d$ expansion are an old part of lattice gauge theory: see Balian, Drouffe and Itzykson \cite{BDI} and the review of Drouffe and Zuber \cite{DZ}, where the first order transition is predicted for large $d$. Theorem~\ref{thm:mfx} proves that prediction for the free energy, and the proof uses nothing about gauge symmetry. For spin systems the corresponding limit of large coordination number was proved long ago \cite{Thompson,PearceThompson}, and Biskup and Chayes \cite{BiskupChayes} showed, for reflection positive nearest neighbour spin models on $\mathbb Z^d$, that a first order transition of mean field theory persists in large dimension, with a mean field error of order $1/d$. Rigorous first order transitions of lattice gauge theories in $d\ge3$ are known for Potts gauge models with a large finite group \cite{KoteckyShlosman} and for very nonlinear actions with a continuous group \cite{vanEnterShlosman}. The method is the pinning of a few random variables, which is standard in the study of mean field approximations of spin systems \cite{Montanari,RT,JKR}. Lemma~\ref{lem:hyper} states what it gives for interactions of $k$ variables on a linear hypergraph. For two body interactions on a graph of large degree, mean field theory is known to be exact in great generality: Basak and Mukherjee \cite{BasakMukherjee} proved it for Ising and Potts models, and Jain, Koehler and Risteski \cite{JKR} gave the bound $3n^{2/3}\|J\|_F^{2/3}$ for Ising models with coupling matrix $J$ on $n$ spins, which is of order $nd^{-1/3}$ when the degree is of order $d$ and the couplings of order $1/d$. Their bound for interactions of $k$ spins with finitely many values \cite[Theorem 6.2 of the arXiv version]{JKR} is a multiple of $(n^{k/2}\|J\|_F)^{2/3}$, made for dense systems. For the plaquette interaction, where $k=4$ and $\|J\|_F^2$ is of order $n/d$, it is of order $n^{5/3}d^{-1/3}$, which is larger than $n$. Lemma~\ref{lem:product} uses in addition that the plaquettes through a link have no other link in common. Another route is through nonlinear large deviations \cite{ChatterjeeDembo,Eldan,AugeriLD,Augeri}, which bound the same error by a measure of the complexity of the gradient of the energy. For spins with two values it is, in Theorem 2.6 of the arXiv version of \cite{Augeri}, the mean width of the set of gradients. For Ising models on graphs of degree $d$ this gives an error of order $nd^{-1/2}$ \cite[Corollary 2.9 and Example 2.10 of the arXiv version]{Augeri}, which is better than the bound of \cite{JKR}. For quantum spins on graphs of high degree with two body interactions, Brand\~ao and Harrow \cite{BH} showed that product states approximate the ground energy.
+
+The two-dimensional theory with open boundary is solved by one integral, and for $U(N)$ at large $N$ that integral has the third order transition of Gross and Witten and of Wadia \cite{GW,Wadia}. H\"older inequalities are a standard tool for lattice field theories \cite{Seiler}, and the form used here, for factors which each depend on a few of the variables, is Finner's \cite{Finner}. The Hamiltonian bound of Section~\ref{sec:ham} by one plaquette is an instance of Anderson's method of bounding a ground energy by the ground energies of pieces \cite{Anderson}. Upper bounds obtained by discarding plaquettes are older: M\"uller \cite{Muller} derived upper and lower bounds for the free energy with compact gauge group which fix the first two terms at weak coupling, and Faria da Veiga and O'Carroll \cite{FdVOC} use the discarding bound to control the continuum limit. The monotonicity of Theorem~\ref{thm:mono} and the bound \eqref{eq:planes}, with the coupling $(d-1)\beta$, have short proofs, which specialists may know.
+
+\subsection{Contents}
+Section~\ref{sec:proof} proves the monotonicity and Section~\ref{sec:mf} the convergence to mean field theory. Section~\ref{sec:bounds} shows what the two bounds look like, what they say about the average plaquette, the case of large $N$ and weak coupling. Section~\ref{sec:boxes} checks the monotonicity on small boxes by exact summation. Section~\ref{sec:ham} treats the Hamiltonian, Section~\ref{sec:exp} says what a simulation would see, and Section~\ref{sec:open} lists open problems. The notation is collected in Appendix~\ref{app:notation}.
+
+\section{The inequality}\label{sec:proof}
+
+We use the following case of H\"older's inequality \cite{Finner}.
+
+\begin{lem}\label{lem:finner}
+Let $(\Omega_k,\mu_k)$, $k\in K$, be probability spaces, let $\mathcal I$ be a family of subsets of $K$ such that every $k$ lies in at most $r$ of them, and for $I\in\mathcal I$ let $F_I\ge0$ be a function of the variables $y_k$, $k\in I$. Then
+\[
+\int\prod_{I\in\mathcal I}F_I\,d\mu\le\prod_{I\in\mathcal I}\Bigl(\int F_I^{\,r}\,d\mu\Bigr)^{1/r},\qquad\mu=\prod_k\mu_k .
+\]
+\end{lem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mono}]
+Put\phantomsection\label{def:K} $\beta=c/(d-1)$, let $K=\{1,\dots,d\}$ be the set of directions, and let $y_k$ be the collection of all link variables $U_{x,k}$, $x\in\Lambda$. The plaquettes in the directions $i<j$ involve only $y_i$ and $y_j$; let $S_{ij}$ be the sum of $\phi(U_p)$ over them (Figures~\ref{fig:plane12}--\ref{fig:plane23}). Let $\mathcal I$ be the sets of $m$ directions, and $S_I=\sum_{i<j,\ i,j\in I}S_{ij}$. A pair $\{i,j\}$ lies in $\binom{d-2}{m-2}$ members of $\mathcal I$, so
+\[
+\beta\sum_{i<j}S_{ij}=\sum_{I\in\mathcal I}\frac{\beta}{\binom{d-2}{m-2}}S_I .
+\]
+Take $F_I=\exp(\beta S_I/\binom{d-2}{m-2})$. A direction lies in $r=\binom{d-1}{m-1}$ members of $\mathcal I$, and $r/\binom{d-2}{m-2}=(d-1)/(m-1)$. So $F_I^{\,r}=\exp(\beta'S_I)$ with $\beta'=c/(m-1)$. The function $S_I$ is the action of $L^{d-m}$ copies of the $m$-dimensional box, one for each value of the other coordinates, and no two copies share a link. Hence $\int F_I^{\,r}d\mu=Z_{m,L}(\beta')^{L^{d-m}}$, and Lemma~\ref{lem:finner} (Figure~\ref{fig:factors}) gives
+\[
+\ln Z_{d,L}(\beta)\le\binom dm\frac{L^{d-m}}{\binom{d-1}{m-1}}\ln Z_{m,L}(\beta')=\frac dm\,L^{d-m}\ln Z_{m,L}(\beta').
+\]
+The number of plaquettes is $P_d=\binom d2L^{d-2}s$, where $s$ is the number of plaquettes of a two-dimensional box of side $L$ with the same boundary condition. So $P_d/P_m=d(d-1)L^{d-m}/(m(m-1))$, and the last display is the statement.
+\end{proof}
+
+H\"older's inequality can be improved by a fixed factor at each of a positive fraction of the links, and this gives Theorem~\ref{thm:strict}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:strict}]
+Let $\beta$, $\mathcal I$, $F_I$ and $r$ be as in the proof of Theorem~\ref{thm:mono}, and put $\gamma=\beta/\binom{d-2}{m-2}$, so that $F_I=e^{\gamma S_I}$. Note that $r=\binom{d-1}{m-1}\ge2$.
+
+\emph{The chosen links.} Choose\phantomsection\label{def:W} sites with mutual distance at least $5$, where the distance of two sites is the largest difference of a coordinate, taken on the torus in the periodic case. For $L\ge5$ we take $\lfloor L/5\rfloor^d$ sites of $(5\mathbb Z)^d$, and for $L<5$ the site $0$. Let $W$ be the set of links which start at these sites in the direction $1$ (Figure~\ref{fig:sparse}). Then $|W|\ge(L/10)^d$. For $w\in W$ let $N(w)$ be the other links of the plaquettes which contain $w$, and let $v$ be the collection of all links outside $W$.
+
+\emph{One link at a time.} No plaquette contains two links of $W$. So for fixed $v$,
+\[
+F_I=C_I(v)\prod_{w\in W}f_{I,w}(U_w),\qquad f_{I,w}(g)=\exp\Bigl(\gamma\sum_{p}\phi(U_p)\Bigr),
+\]
+where the sum is over the plaquettes of $S_I$ which contain $w$, with $U_w=g$, and $C_I$ collects the other plaquettes of $S_I$. The function $f_{I,w}$ depends on $v$ through $N(w)$ only, and it is $1$ if $1\notin I$. Define $\delta_w\ge0$, a continuous function of the links in $N(w)$, by
+\[
+\int_G\prod_{I\ni1}f_{I,w}(g)\,dg=(1-\delta_w)\prod_{I\ni1}\Bigl(\int_Gf_{I,w}(g)^r\,dg\Bigr)^{1/r};
+\]
+this is H\"older's inequality with $r$ factors. Put $\bar F_I=\bigl(\int F_I^{\,r}\prod_{w\in W}dU_w\bigr)^{1/r}$, which is $F_I$ itself if $1\notin I$. The integral over the links of $W$ is a product over $w$, and therefore
+\[
+\int\prod_IF_I\prod_{w\in W}dU_w=\prod_I\bar F_I\;\prod_{w\in W}(1-\delta_w).
+\]
+Let $Y=\int\prod_I\bar F_I\,dv$ and let $\mathbb Q$ be the probability measure $Y^{-1}\prod_I\bar F_I\,dv$. Integration over $v$ gives $Z_{d,L}(\beta)=Y\,\mathbb E_{\mathbb Q}\prod_{w\in W}(1-\delta_w)$. Each $\bar F_I$ depends on the variables of the directions in $I$ only, and $\int\bar F_I^{\,r}\,dv=\int F_I^{\,r}\,d\mu$. So Lemma~\ref{lem:finner} gives $Y\le\prod_I(\int F_I^{\,r}d\mu)^{1/r}$.
+
+\emph{The factor gained.} Write
+\[
+\prod_I\bar F_I=\exp\Bigl(\beta\sum\nolimits'\phi(U_p)\Bigr)\prod_{w\in W}h_w,\qquad h_w=\prod_{I\ni1}\Bigl(\int_Gf_{I,w}^{\,r}\,dg\Bigr)^{1/r},
+\]
+where the sum is over the plaquettes with no link in $W$. A plaquette which meets $N(w)$ lies within distance $2$ of the site of $w$, so it does not meet $N(w')$ for another $w'\in W$. Hence, given the links outside $\bigcup_wN(w)$, the families $N(w)$ are independent under $\mathbb Q$. The density of $N(w)$ is proportional to the exponential of a function which is bounded by $B=|\beta|\,n_0\max|\phi|+2|c|\max|\phi|$, where $n_0$ is the largest number of plaquettes which meet $N(w)$, a number depending on $d$ only. So this density is at least $e^{-2B}$, and
+\[
+\mathbb E_{\mathbb Q}\prod_{w\in W}(1-\delta_w)\le(1-\kappa)^{|W|},\qquad\kappa=e^{-2B}\min\int\delta_w\,dU_{N(w)},
+\]
+the minimum being over the finitely many shapes which $N(w)$ can take.
+
+\emph{The gain is not zero.} Fix a shape, a direction $k\ne1$ and $g_0\in G$, and let all links of $N(w)$ be $1$, except that the link in the direction $k$ at the site of $w$ is $g_0$. For $j\ne1$ let $\ell_j\in\{1,2\}$ be the number of plaquettes in the directions $1$ and $j$ which contain $w$, and let $\ell_I=\sum_{j\in I,\,j\ne1}\ell_j$. For $1\in I$,
+\[
+f_{I,w}(g)=\exp\Bigl(\gamma\bigl[\ell_I\,\phi(g)+1_{k\in I}\bigl(\phi(gg_0^{-1})-\phi(g)\bigr)\bigr]\Bigr),
+\]
+where $1_{k\in I}$ is $1$ if $k\in I$ and $0$ if not. If $\delta_w=0$ at this point, then the functions $f_{I,w}$, $I\ni1$, are proportional to each other. Take such an $I$ which contains $k$, and let $J$ arise from $I$ by replacing $k$ with a direction $j\notin I$; this is possible because $m<d$. Proportionality of $f_{I,w}$ and $f_{J,w}$ says that $\phi(gg_0^{-1})+\alpha\,\phi(g)$ does not depend on $g$, where $\alpha=\ell_k-\ell_j-1\in\{-2,-1,0\}$. Suppose that this happens for every $g_0$. If $\alpha=0$, then $\phi$ is constant. If $\alpha=-1$, integration over $g$ shows that $\phi(gg_0^{-1})=\phi(g)$, so $\phi$ is constant. If $\alpha=-2$, integration over $g$ gives $\phi(gg_0^{-1})-2\phi(g)=-\int\phi$, and $g_0=1$ shows that $\phi$ is constant. So for a suitable $g_0$ the continuous function $\delta_w$ is positive at this point, and therefore $\kappa>0$.
+
+\emph{End of the proof.} We have shown that
+\[
+\ln Z_{d,L}(\beta)\le\frac1r\sum_I\ln\int F_I^{\,r}\,d\mu+|W|\ln(1-\kappa).
+\]
+The first term is the bound of Theorem~\ref{thm:mono}. Multiply by $(d-1)/P_d$ and use $|W|\ge(L/10)^d$ and $P_d\le d(d-1)L^d/2$. The statement follows with $\eta=-2\cdot10^{-d}d^{-1}\ln(1-\kappa)$.
+\end{proof}
+
+\input{fig/plane12.tex}
+\input{fig/plane13.tex}
+\input{fig/plane23.tex}
+\input{fig/factors.tex}
+\input{fig/sparse.tex}
+\input{fig/chain.tex}
+
+\begin{proof}[Proof of Theorem~\ref{thm:forms}]
+Let $y_J$, for a set $J$ of $p$ directions, be the collection of the variables on the cells which span the directions $J$, and for a set $I$ of $m$ directions let $S_I$ be the sum of $\phi$ over the $(p+1)$-cells whose directions lie in $I$. Such a set of $p+1$ directions lies in $\binom{d-p-1}{m-p-1}$ sets $I$, and a variable $y_J$ enters the sets $I\supset J$, which are $r=\binom{d-p}{m-p}$ in number. Apply Lemma~\ref{lem:finner} to $F_I=\exp\bigl(\beta S_I/\binom{d-p-1}{m-p-1}\bigr)$, noting that $r/\binom{d-p-1}{m-p-1}=(d-p)/(m-p)$. Each $S_I$ splits into $L^{d-m}$ independent copies of the $m$-dimensional box, so with $\beta'=\beta(d-p)/(m-p)$,
+\[
+\ln Z^{(p)}_{d,L}(\beta)\le\frac{\binom dm}{\binom{d-p}{m-p}}L^{d-m}\ln Z^{(p)}_{m,L}(\beta').
+\]
+Now $P^{(p)}_d/P^{(p)}_m=\binom d{p+1}L^{d-m}/\binom m{p+1}$ and $\binom dm\binom m{p+1}=\binom d{p+1}\binom{d-p-1}{m-p-1}$, which gives the inequality. For $m=p+1$ and open boundary the box has no cohomology in degree $p+1$, so the values on the top cells are independent and uniform.
+\end{proof}
+
+With open boundary and $m=2$, the links of a two-dimensional box can be changed by a gauge transformation so that the plaquette variables become independent and uniformly distributed, so that $Z_{2,L}(\beta)=z(\beta)^{P_2}$. This gives \eqref{eq:planes}.
+
+\begin{rem}[different couplings on different planes]
+Let\label{rem:aniso} the plaquettes in the directions $i<j$ have coupling $\beta_{ij}$, and let $P_{ij}$ be their number. Take numbers $\omega_{ij}>0$ with $\sum_{j\ne k}\omega_{kj}\le1$ for every direction $k$. H\"older's inequality in the general form of \cite{Finner}, with the exponent $1/\omega_{ij}$ for the factor of the pair $\{i,j\}$, gives in the same way, with open boundary,
+\[
+\ln Z_{d,L}(\beta_{\cdot\cdot})\le\sum_{i<j}\omega_{ij}\,P_{ij}\ln z\Bigl(\frac{\beta_{ij}}{\omega_{ij}}\Bigr).
+\]
+One may then minimise over $\omega$, a fractional matching of the complete graph on the directions. This covers the anisotropic lattices used at finite temperature. For instance, with one direction of time and three of space, $\omega=a$ on the three pairs which contain time and $\omega=b$ on the other three are allowed when $3a\le1$ and $a+2b\le1$.
+\end{rem}
+
+\input{fig/onep.tex}
+
+\section{Mean field theory is exact}\label{sec:mf}
+
+\subsection{Product measures suffice}
+The upper bound of Theorem~\ref{thm:mfx} holds for any interaction on the plaquettes, and we state it that way because we use it a second time, with paths in place of group elements. Let $n=dL^d$ be the number of links of the periodic box.
+
+\begin{lem}\label{lem:product}
+Let $L\ge3$, let $(\Omega,\lambda)$ be a probability space, for every plaquette $p$ let $\Phi_p$ be a function of the four variables on its links with values in $[-1,1]$, and let $\beta=c/(d-1)$ with $c\ge0$. Then
+\[
+\ln\int_{\Omega^n}e^{\beta\sum_p\Phi_p}\,d\lambda^n\le\sup_\nu\Bigl(\beta\sum_p\int\Phi_p\,d\nu-\mathrm{KL}(\nu\,\|\,\lambda^n)\Bigr)+\frac{(2c+12c^{3/2})\,n}{(d-1)^{1/5}},
+\]
+where the supremum is over product probability measures $\nu=\bigotimes_l\nu_l$.
+\end{lem}
+
+\begin{proof}
+The idea is that, once the variables on a small random set of links are fixed, the four variables of a typical plaquette are nearly independent; then the Gibbs measure is close, as far as the energy is concerned, to a mixture of product measures.
+
+Let $\mu$ be the probability measure with density proportional to $e^{\beta\sum\Phi_p}$, and let $X=(X_l)$ be distributed by $\mu$. Then the left side equals $\beta\sum_p\mathbb E\,\Phi_p(X)-\mathrm{KL}(\mu\,\|\,\lambda^n)$.
+
+\emph{Bounded information.} A link $l$ lies in $2(d-1)$ plaquettes (Figure~\ref{fig:star}), so the conditional density of $X_l$ given all other variables lies between $e^{-4c}$ and $e^{4c}$. Hence, for a set $A$ of links not containing $l$, the number $D_l(A)=\mathbb E\,\mathrm{KL}(\mathrm{law}(X_l\,|\,X_A)\,\|\,\lambda)$ is at most $4c$. It increases with $A$, and $D_l(A\cup B)-D_l(A)=I(X_l;X_B\,|\,X_A)$, the conditional mutual information.
+
+\phantomsection\label{def:pin}\emph{Pinning.} For $0\le q\le1$ let $S$ be the random set which contains each link independently with probability $q$, and for two links $u\ne v$ let $a_{uv}(q)=\mathbb E_S\,I(X_u;X_v\,|\,X_{S\setminus\{u,v\}})$. Differentiating in $q$ gives
+\[
+\frac d{dq}\,\mathbb E_S\,D_l(S\setminus\{l\})=\sum_{v\ne l}a_{lv}(q).
+\]
+The integral over $0\le q\le\epsilon$ of the left side is at most $4c$. Call two links adjacent if they belong to a common plaquette; since $L\ge3$ there is then only one such plaquette. Summing over $l$, each adjacent pair being counted twice, we get $\int_0^\epsilon\sum_{\{u,v\}\ \mathrm{adjacent}}a_{uv}(q)\,dq\le 2cn$. Hence there is a $q\in[\epsilon/2,\epsilon]$ with
+\begin{equation}\label{eq:pairs}
+\sum_{\{u,v\}\ \mathrm{adjacent}}a_{uv}(q)\le\frac{4cn}{\epsilon}.
+\end{equation}
+We fix this $q$ and take $\epsilon=\tfrac12(d-1)^{-1/5}\le\tfrac12$.
+
+\emph{The plaquettes.} For a plaquette $p$ with links $1,2,3,4$ and a set $A$ of other links, the total correlation $T_p(A)$ of $X_1,\dots,X_4$ given $X_A$, that is, the mean entropy of their joint law relative to the product of its marginals, is
+\[
+\begin{aligned}
+T_p(A)={}&I(X_1;X_2\,|\,A)+I(X_3;X_1\,|\,A)+I(X_3;X_2\,|\,A,X_1)\\
+&+I(X_4;X_1\,|\,A)+I(X_4;X_2\,|\,A,X_1)+I(X_4;X_3\,|\,A,X_1,X_2).
+\end{aligned}
+\]
+Take $A=S\setminus p$. Each of the six terms is at most $q^{-2}a_{uv}(q)$ in the mean, for its pair $\{u,v\}$. For example, $S\setminus\{2,3\}$ equals $A\cup\{1\}$ when $1\in S$ and $4\notin S$, which has probability $q(1-q)\ge q^2$ and is independent of $A$; so $a_{23}(q)\ge q^2\,\mathbb E\,I(X_2;X_3\,|\,A,X_1)$. The other terms are the same. Therefore, by \eqref{eq:pairs},
+\begin{equation}\label{eq:tc}
+\sum_p\mathbb E\,T_p(S\setminus p)\le\frac{4}{\epsilon^2}\cdot\frac{4cn}{\epsilon}=\frac{16cn}{\epsilon^3}.
+\end{equation}
+
+\emph{The bound.} Fix $S$ and the values $x_S$, and let $\nu_l$ be the law of $X_l$ given $X_S=x_S$ for $l\notin S$, and $\nu_l=\lambda$ for $l\in S$. By the chain rule and since the entropy of a joint law relative to a product is at least the sum over its marginals,
+\[
+\mathrm{KL}(\mu\,\|\,\lambda^n)\ge\mathbb E\sum_{l}\mathrm{KL}(\nu_l\,\|\,\lambda).
+\]
+If $p$ does not meet $S$, then by Pinsker's inequality $\mathbb E[\Phi_p\,|\,x_S]\le\int\Phi_p\,d\nu+\sqrt{2T_p(x_S)}$, where $T_p(x_S)$ is the total correlation for these values. If $p$ meets $S$ we use $\mathbb E[\Phi_p\,|\,x_S]\le\int\Phi_p\,d\nu+2$; there are at most $2(d-1)|S|$ such plaquettes. So the left side of the lemma is at most
+\[
+\mathbb E_{x_S}\Bigl(\beta\sum_p\int\Phi_p\,d\nu-\mathrm{KL}(\nu\,\|\,\lambda^n)\Bigr)+4c\,|S|+\beta\sum_{p\cap S=\emptyset}\mathbb E_{x_S}\sqrt{2T_p(x_S)} .
+\]
+The first term is at most the supremum. Now average over $S$. The mean of $|S|$ is $qn\le\epsilon n$. There are $P=n(d-1)/2$ plaquettes, so by the inequality of Cauchy and Schwarz and \eqref{eq:tc} the mean of the last term is at most
+\[
+\beta\Bigl(2P\sum_p\mathbb E\,T_p(S\setminus p)\Bigr)^{1/2}\le\frac{4c^{3/2}n}{\epsilon^{3/2}(d-1)^{1/2}} .
+\]
+With $\epsilon=\frac12(d-1)^{-1/5}$ the two error terms add up to at most $(2c+12c^{3/2})\,n\,(d-1)^{-1/5}$, which is the bound of the lemma.
+\end{proof}
+
+\input{fig/star.tex}
+
+\subsection{Proof of the theorem and of the transition}
+\begin{proof}[Proof of Theorem~\ref{thm:mfx}]
+\emph{Lower bound.} For every probability measure $\nu$ on the configurations, $\ln Z_{d,L}(\beta)\ge\beta\sum_p\int\phi(U_p)\,d\nu-\mathrm{KL}(\nu)$. Let $\rho$ be a probability measure on $G$, let $\check\rho$ be its image under $g\mapsto g^{-1}$, and take the product measure in which the links at the site $x$ have the law $\rho$ if $x_1+\dots+x_d$ is even and $\check\rho$ if it is odd; this is possible since $L$ is even. Note that $\int R\,d\check\rho=\hat\rho^*$. At an even site $x$ the four factors of $U_p$ then have the mean values $\hat\rho$, $\hat\rho^*$, $\hat\rho$, $\hat\rho^*$, and at an odd site the same with $\hat\rho$ and $\hat\rho^*$ exchanged. So $\int\phi(U_p)\,d\nu=x(\rho)$ for every plaquette, and the entropy is $\mathrm{KL}(\rho)$ on every link. Since $P_d=n(d-1)/2$ this gives $q_{d,L}(c)\ge c\,x(\rho)-2\,\mathrm{KL}(\rho)$.
+
+\emph{Upper bound.} Apply Lemma~\ref{lem:product} with $\Omega=G$, Haar measure and $\Phi_p=\phi(U_p)$. For a product measure with link laws $\nu_l$ and $M_l=\int R\,d\nu_l$, H\"older's inequality for the trace gives
+\[
+\int\phi(U_p)\,d\nu=\frac{\mathrm{Re}\,\tr(M_1M_2M_3^*M_4^*)}{\dim R}\le\frac14\sum_{l\in p}x(\nu_l),
+\]
+and each link lies in $2(d-1)$ plaquettes. So the supremum in the lemma is at most $\sum_l\sup_\rho\bigl(\tfrac c2x(\rho)-\mathrm{KL}(\rho)\bigr)=n\,\mathrm{MF}(c)/2$. Multiply by $(d-1)/P_d=2/n$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:first}]
+We have $x(\rho)\le1$. Since $R$ has no invariant vector, $\hat\rho=\int R\,(d\rho-dg)$, so $\|\hat\rho\|$ is at most twice the total variation distance, hence at most $\sqrt{2\,\mathrm{KL}(\rho)}$, and $x(\rho)\le4\,\mathrm{KL}(\rho)^2$. If $c\,x(\rho)>2\,\mathrm{KL}(\rho)$ it follows that $\mathrm{KL}(\rho)>1/(2c)$, and then
+\begin{equation}\label{eq:xlow}
+x(\rho)>\frac{2\,\mathrm{KL}(\rho)}{c}>\frac1{c^2}.
+\end{equation}
+So $\mathrm{MF}(c)=0$ for $c\le1$. It is convex, non-negative, and positive for large $c$ (take $\rho$ concentrated near the identity), so there is a $c_*\ge1$ with $\mathrm{MF}=0$ exactly on $[0,c_*]$. The functions $q_{d,L}$ are convex, their derivative is $u_{d,L}(c/(d-1))$, which by convexity is at least its value $0$ at $c=0$, and by Theorem~\ref{thm:mfx} they tend to $\mathrm{MF}$ uniformly in $L$. For $c<c'<c_*$ the derivative at $c$ is at most $(q_{d,L}(c')-q_{d,L}(c))/(c'-c)$, which tends to $0$. For $c_*<c_1<c$ it is at least $(q_{d,L}(c)-q_{d,L}(c_1))/(c-c_1)$, which tends to $(\mathrm{MF}(c)-\mathrm{MF}(c_1))/(c-c_1)$. A measure which nearly attains $\mathrm{MF}(c_1)>0$ has $x>c_1^{-2}$ by \eqref{eq:xlow}, and using it at $c$ shows that this quotient is at least $c_1^{-2}$.
+\end{proof}
+
+\subsection{When the simple bound is the answer}
+For $\mathbb Z_2$ the number $\hat\rho$ is real. For $U(1)$ one may rotate $\rho$ so that $\hat\rho$ is real, without changing $\mathrm{KL}$. For $SU(2)$ the mean of a probability measure is a non-negative multiple of an element of $SU(2)$, and a translation of $\rho$ makes it a multiple of the identity. In the three cases $x(\rho)=(\int\phi\,d\rho)^4$ after this step, and among measures with a given mean of $\phi$ the entropy is least for the density $e^{t\phi}/z(t)$. So $\mathrm{MF}=\mathrm{mf}$. For $\mathbb Z_3$ a numerical maximisation over complex $\hat\rho$ gives the same values; for $SU(3)$ and $U(N)$ we have only computed $\mathrm{mf}$. Figure~\ref{fig:profile} shows the function which is maximised, for $\mathbb Z_2$, and Figure~\ref{fig:order} the maximiser for several groups. Table~\ref{tab:mf} lists the point where $\mathrm{mf}$ becomes positive.
+
+\subsection{Linear hypergraphs and higher forms}\label{sec:hyper}
+The proof of Lemma~\ref{lem:product} used three facts about the plaquettes: each carries four variables, two variables lie together in at most one plaquette, and no variable lies in too many. Let\phantomsection\label{def:hyp} $V$ be a set of $n$ points and let $E$ be a family of subsets of $V$, each with $k\ge2$ elements, such that two points lie in at most one member of $E$ and every point lies in at most $\Delta$ members.
+
+\begin{lem}\label{lem:hyper}
+Let $(\Omega,\lambda)$ be a probability space, for $e\in E$ let $\Phi_e$ be a function of the variables at the points of $e$ with values in $[-1,1]$, and let $\beta=b/\Delta$ with $b\ge0$. Then
+\begin{multline*}
+\ln\int_{\Omega^n}e^{\beta\sum_e\Phi_e}\,d\lambda^n\le\sup_\nu\Bigl(\beta\sum_e\int\Phi_e\,d\nu-\mathrm{KL}(\nu\,\|\,\lambda^n)\Bigr)\\
++\Bigl(b+\frac{2^{k-1/2}}{\sqrt k}\,b^{3/2}\Bigr)\frac n{\Delta^{1/(k+1)}},
+\end{multline*}
+the supremum being over product probability measures on $\Omega^n$.
+\end{lem}
+
+\begin{proof}
+Follow the proof of Lemma~\ref{lem:product}. A point lies in at most $\Delta$ members of $E$, so now $D_l(A)\le2b$. Call two points adjacent if they lie in a common member of $E$; there is then only one. The derivative identity gives $\int_0^\epsilon\sum_{\mathrm{adjacent}}a_{uv}(q)\,dq\le bn$, and hence for $\epsilon\le\frac12$ there is a $q\in[\epsilon/2,\epsilon]$ with $\sum_{\mathrm{adjacent}}a_{uv}(q)\le2bn/\epsilon$. Let $e$ have the points $1,\dots,k$ and put $A=S\setminus e$. The total correlation $T_e(A)$ is the sum of the $\binom k2$ terms $I(X_j;X_i\,|\,A,X_1,\dots,X_{i-1})$ with $i<j$. The event that the points $1,\dots,i-1$ belong to $S$ and that the points of $e$ after $i$, other than $j$, do not has probability $q^{i-1}(1-q)^{k-i-1}\ge q^{k-2}$, and on it $S\setminus\{i,j\}=A\cup\{1,\dots,i-1\}$. So each term is at most $q^{-(k-2)}a_{ij}(q)$ in the mean, and
+\[
+\sum_e\mathbb E\,T_e(S\setminus e)\le\Bigl(\frac2\epsilon\Bigr)^{k-2}\frac{2bn}{\epsilon}=\frac{2^{k-1}bn}{\epsilon^{k-1}}.
+\]
+At most $\Delta|S|$ members of $E$ meet $S$ and each costs at most $2\beta$; together they cost at most $2b|S|$, with mean at most $2bn\epsilon$. There are at most $n\Delta/k$ members in all, so the term with the total correlations has mean at most
+\[
+\beta\Bigl(\frac{2n\Delta}{k}\sum_e\mathbb E\,T_e\Bigr)^{1/2}\le\frac{2^{k/2}\,b^{3/2}\,n}{\sqrt k\,\epsilon^{(k-1)/2}\,\Delta^{1/2}}.
+\]
+Take $\epsilon=\frac12\Delta^{-1/(k+1)}$.
+\end{proof}
+
+Apply this to the $p$-forms of Theorem~\ref{thm:forms}, with $p\ge0$, $G$ abelian if $p\ge2$, and a representation $R$ as before. Put $x_m(\rho)=\tr|\hat\rho|^m/\dim R$ and
+\begin{gather*}
+\mathrm{MF}_p(c)=\sup_\rho\Bigl(c\,x_{2p+2}(\rho)-(p+1)\,\mathrm{KL}(\rho)\Bigr),\\
+q^{(p)}_{d,L}(c)=\frac{d-p}{P^{(p)}_d}\ln Z^{(p)}_{d,L}\Bigl(\frac{c}{d-p}\Bigr),
+\end{gather*}
+so that $\mathrm{MF}_1=\mathrm{MF}$ and $q^{(1)}_{d,L}=q_{d,L}$.
+
+\begin{thm}\label{thm:mfforms}
+Let $p\ge0$, $d\ge p+1$, and let the box be periodic with $L\ge4$ even. Then
+\[
+\mathrm{MF}_p(c)\le q^{(p)}_{d,L}(c)\le\mathrm{MF}_p(c)+(p+1)\Bigl(2c+\frac{2^{2p+5/2}}{\sqrt{p+1}}\,c^{3/2}\Bigr)(2d-2p)^{-1/(2p+3)}.
+\]
+\end{thm}
+
+\begin{proof}
+The points are the $n$ cells of degree $p$ and the members of $E$ are the sets of faces of the cells of degree $p+1$. So $k=2p+2$, two points lie in at most one member since $L\ge3$, each point lies in $\Delta=2(d-p)$ members, $\beta=c/(d-p)$ and $b=2c$. The number of cells of degree $p+1$ is $P^{(p)}_d=n(d-p)/(p+1)$.
+
+For the lower bound use a product measure. For $p=1$ and a non-abelian group it is the one in the proof of Theorem~\ref{thm:mfx}. Otherwise give every cell the same law $\rho$. For $p=0$ the product $R(g_x)R(g_y)^*$ of independent variables has the mean $\hat\rho\hat\rho^*$, and for abelian $G$ the two faces of a cell which are opposite in one direction enter with opposite orientations, so the mean of $R$ of the product over the faces is $|\hat\rho|^{2p+2}$. In all cases the energy per cell of degree $p+1$ is $x_{2p+2}(\rho)$.
+
+For the upper bound apply Lemma~\ref{lem:hyper}. For a product measure with laws $\nu_l$, H\"older's inequality for the $2p+2$ means $\int R\,d\nu_l$ and their adjoints gives $\int\Phi_e\,d\nu\le\sum_{l\in e}x_{2p+2}(\nu_l)/(2p+2)$. Summing over $e$, the supremum in the lemma is at most $\sum_l\sup_\rho\bigl(\frac c{p+1}x_{2p+2}(\rho)-\mathrm{KL}(\rho)\bigr)=n\,\mathrm{MF}_p(c)/(p+1)$. Multiply by $(d-p)/P^{(p)}_d=(p+1)/n$.
+\end{proof}
+
+\begin{cor}\label{cor:forms}
+Let $p\ge1$ and suppose that $R$ contains no invariant vector. There is a $c_p>0$ such that $\mathrm{MF}_p$ vanishes on $[0,c_p]$ and is positive beyond it, and its derivative jumps at $c_p$. So for large $d$ the average of $\phi$ over the cells of degree $p+1$ rises from near $0$ to a value bounded below, across an arbitrarily narrow window around $c_p$.
+\end{cor}
+
+\begin{proof}
+As in the proof of Corollary~\ref{cor:first}, $x_{2p+2}(\rho)\le(2\,\mathrm{KL}(\rho))^{p+1}$. If $c\,x_{2p+2}(\rho)>(p+1)\mathrm{KL}(\rho)$, this gives $\mathrm{KL}(\rho)>\kappa(c)=\bigl((p+1)/(2^{p+1}c)\bigr)^{1/p}$ and then $x_{2p+2}(\rho)>(p+1)\kappa(c)/c$. The right side exceeds $1$ for small $c$, so $\mathrm{MF}_p=0$ there. The rest is the argument for $p=1$: just beyond $c_p$ the derivative of $\mathrm{MF}_p$ is at least $(p+1)\kappa(c)/c$, taken at any point of $(c_p,c)$.
+\end{proof}
+
+For $p=0$ there is no such gap, since $x_2$ can be as large as a constant times $\mathrm{KL}$. There the exponent $1/(2p+3)=1/3$ of Theorem~\ref{thm:mfforms} is that of the bound of \cite{JKR} for spins with finitely many values; for Ising spins the exponent $1/2$ of \cite{Augeri} is better.
+
+\section{What the two bounds look like}\label{sec:bounds}
+
+The upper bound $\ln z(c)$ is the value for $d=2$, the lower bound $\mathrm{mf}(c)$ is below the limit $d\to\infty$. The window between them is drawn in Figures~\ref{fig:sand_z2} to~\ref{fig:sand_un}, and its width in Figure~\ref{fig:gap}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lccc}
+\toprule
+group and $\phi$ & $c_*$ of $\mathrm{mf}$ & maximiser there & $\ln z(c_*)$\\
+\midrule
+$\mathbb Z_2$, $\pm1$ & $1.378$ & $0.991$ & $0.746$\\
+$\mathbb Z_3$, $\cos(2\pi k/3)$ & $2.191$ & $0.995$ & $1.165$\\
+$U(1)$, $\cos\theta$ & $3.647$ & $0.900$ & $2.122$\\
+$SU(2)$, $\frac12\tr$ & $8.479$ & $0.868$ & $4.999$\\
+$SU(3)$, $\frac13\mathrm{Re}\,\tr$ & $24.54$ & $0.882$ & $14.39$\\
+$U(N)$, $\frac1N\mathrm{Re}\,\tr$, $N\to\infty$, per $N^2$ & $3.210$ & $0.889$ & $1.877$\\
+\bottomrule
+\end{tabular}
+\caption{The point where $\mathrm{mf}$ becomes positive, computed by maximising over $t$. In the last line $c$ and the values are divided by $N^2$.}\label{tab:mf}
+\end{table}
+
+\input{fig/sand_z2.tex}
+\input{fig/sand_z3.tex}
+\input{fig/sand_u1.tex}
+\input{fig/sand_su2.tex}
+\input{fig/sand_su3.tex}
+\input{fig/sand_un.tex}
+\input{fig/gap.tex}
+\input{fig/profile.tex}
+\input{fig/order.tex}
+\input{fig/older.tex}
+
+\subsection{The average plaquette}
+\begin{cor}\label{cor:plaq}
+Let $\int\phi\,dg=0$, and let $u_{d,L}(\beta)$ be the mean of $\phi(U_p)$ over the plaquettes of the box with open boundary. For $\beta\ge0$ and $c=(d-1)\beta$,
+\[
+u_{d,L}(\beta)\le\inf_{c'>c}\frac{\ln z(c')}{c'-c}.
+\]
+\end{cor}
+
+\begin{proof}
+The function $g(\beta)=\ln Z_{d,L}(\beta)/P_d$ is convex, $g'=u_{d,L}$, and $g\ge0$ by Jensen's inequality since $\int\phi=0$. So for $\beta'>\beta$ one has $u_{d,L}(\beta)\le(g(\beta')-g(\beta))/(\beta'-\beta)\le g(\beta')/(\beta'-\beta)$, and \eqref{eq:planes} bounds $g(\beta')$.
+\end{proof}
+
+The bound holds in every dimension and every volume, at the price of being weak: for small $c$ it is about $2c\int\phi^2$ (Figures~\ref{fig:plaq_z2} and~\ref{fig:plaq_su2}).
+
+\input{fig/plaq_z2.tex}
+\input{fig/plaq_su2.tex}
+
+\subsection{Large \texorpdfstring{$N$}{N}}
+Let\phantomsection\label{def:N} $G=U(N)$ and $\phi=\mathrm{Re}\,\tr/N$, and take the coupling $\beta=cN^2/(d-1)$, which is the 't Hooft scaling. Gross and Witten \cite{GW} and Wadia \cite{Wadia} computed, and Johansson \cite{Johansson} proved,
+\[
+\lim_{N\to\infty}\frac{\ln z(cN^2)}{N^2}=w(c)=\begin{cases}c^2/4,&0\le c\le1,\\ c-\tfrac12\ln c-\tfrac34,&c\ge1.\end{cases}
+\]
+
+\begin{cor}\label{cor:largeN}
+For $c\ge0$,
+\[
+\limsup_{N\to\infty}\ \sup_{d,L}\ \frac{q_{d,L}(cN^2)}{N^2}\le w(c),
+\]
+where the boundary is open. On the periodic lattice the lower limit of $\inf_{d,L}q_{d,L}(cN^2)/N^2$ is at least $\sup_{t\ge0}\bigl(c\,w'(t)^4-2(t\,w'(t)-w(t))\bigr)$.
+\end{cor}
+
+\begin{proof}
+The first statement is \eqref{eq:planes}. For the second use the lower bound of Theorem~\ref{thm:mfx} with the measure of density $e^{tN^2\phi}/z(tN^2)$, for which $\hat\rho$ is a multiple of the identity (no condition on $L$ is needed then). The functions $N^{-2}\ln z(tN^2)$ are convex in $t$ and converge to the differentiable function $w$, so their derivatives, which are $m(tN^2)$, converge to $w'(t)$.
+\end{proof}
+
+So the free energy of $U(N)$ lattice gauge theory is of order $N^2$ uniformly in the dimension and in the volume, with explicit constants (Figure~\ref{fig:sand_un}), and in every dimension it lies below the strong coupling value $c^2/4$ for $c\le1$.
+
+\subsection{Discarding plaquettes, and weak coupling}\label{sec:drop}
+There is a second upper bound, obtained by throwing plaquettes away \cite{Muller,FdVOC}. Suppose $\phi\le1$, as for Wilson's action. Take\phantomsection\label{def:n1} the box with open boundary, let $n_1$ be its number of links and $R=n_1-L^d+1$ the number of links outside a maximal tree. Then
+\begin{equation}\label{eq:drop}
+\ln Z_{d,L}(\beta)\le\beta\,(P_d-R)+R\ln z(\beta),\qquad\beta\ge0.
+\end{equation}
+Indeed, take for the tree the links $(x,k)$ with $x_1=\dots=x_{k-1}=0$, and for a link $(x,k)$ outside it let $j$ be the first index with $x_j>0$. After a gauge transformation which makes the tree links equal to the identity, the plaquette in the directions $j,k$ at $x-e_j$ carries $U_{x,k}U_{x-e_j,k}^{-1}$, or its inverse. These $R$ variables are independent and Haar distributed. Keeping these $R$ plaquettes and using $\phi\le1$ on the others gives \eqref{eq:drop}. Since $R/P_d\to2/d$, in the infinite volume
+\[
+q_d(c)\le D_d(c)=c\Bigl(1-\frac2d\Bigr)+\frac{2(d-1)}{d}\ln z\Bigl(\frac{c}{d-1}\Bigr).
+\]
+Here $D_2=\ln z$. For $d>2$ and large $c$, $D_d(c)$ is below $\ln z(c)$. For fixed $c$ and large $d$ it tends to $c$, far above $q_d(c)$. With Theorem~\ref{thm:mono}, $q_d\le\min(\ln z,D_3,\dots,D_d)$. The bound $D_d$ is sharp at weak coupling, where the next proposition, a case of M\"uller's computation, gives the value of $q_d$.
+
+\begin{prop}\label{prop:weak}
+Let $G$ be finite with $|G|$ elements, and let $\phi\le1$ with equality only at the identity. With open boundary, $c-q_{d,L}(c)$ tends to a limit as $c\to\infty$, and this limit tends to $(2-2/d)\ln|G|$ as $L\to\infty$.
+\end{prop}
+
+\begin{proof}
+As $\beta\to\infty$ only the configurations with every $U_p=1$ remain. The box is simply connected, so these are the gauge transforms of the trivial configuration, $|G|^{L^d-1}$ of them out of $|G|^{n_1}$ configurations. So $\ln Z_{d,L}(\beta)=\beta P_d-R\ln|G|+o(1)$. Hence the limit of $c-q_{d,L}(c)$ is $(d-1)R\ln|G|/P_d$, and $n_1\approx dL^d$, $P_d\approx\binom d2L^d$.
+\end{proof}
+
+The two limits can also be taken in the other order. The configurations with every $U_p=1$ alone give $\ln Z_{d,L}(\beta)\ge\beta P_d-R\ln|G|$ for every $\beta\ge0$. With \eqref{eq:drop} and $\beta=c/(d-1)$ this reads
+\[
+\frac{(d-1)R}{P_d}\bigl(\beta-\ln z(\beta)\bigr)\le c-q_{d,L}(c)\le\frac{(d-1)R}{P_d}\ln|G| .
+\]
+Letting $L\to\infty$ and then $c\to\infty$ shows that in infinite volume $c-q_d(c)$ also tends to $(2-2/d)\ln|G|$.
+
+For $d=2$ the value is $\ln|G|$, and it rises with $d$, as Theorem~\ref{thm:mono} requires, towards $2\ln|G|$, which is the value of $\lim(c-\mathrm{mf}(c))$ (Figure~\ref{fig:defect}). So at weak coupling $D_d$ has the right constant for every $d$, $\ln z$ only for $d=2$, and mean field theory reaches it as $d\to\infty$.
+
+\input{fig/defect.tex}
+
+\section{Exact values on small boxes}\label{sec:boxes}
+
+For a finite group $Z_{d,L}$ is a finite sum, which can be carried out link by link. We did this for $\mathbb Z_2$ and $\mathbb Z_3$ on the boxes allowed by memory, as a test of Theorem~\ref{thm:mono}; the proof does not depend on it. The box of side $2$ in $d=4$ has $32$ links and $24$ plaquettes. Table~\ref{tab:box} gives some values, and Figures~\ref{fig:box_z2} to~\ref{fig:box_side} the curves.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llcccc}
+\toprule
+group & side & $c$ & $d=2$ & $d=3$ & $d=4$\\
+\midrule
+$\mathbb Z_2$ & $2$ & $1$ & $0.433781$ & $0.243460$ & $0.164811$\\
+$\mathbb Z_2$ & $2$ & $4$ & $3.307188$ & $2.846428$ & $2.528765$\\
+$\mathbb Z_2$ & $3$ & $1$ & $0.433781$ & $0.244783$ & \\
+$\mathbb Z_3$ & $2$ & $1$ & $0.270369$ & $0.133291$ & \\
+$\mathbb Z_3$ & $2$ & $4$ & $2.906333$ & $2.194593$ & \\
+\bottomrule
+\end{tabular}
+\caption{Exact values of $q_{d,L}(c)$ with open boundary. Each row decreases, as Theorem~\ref{thm:mono} says.}\label{tab:box}
+\end{table}
+
+\input{fig/box_z2.tex}
+\input{fig/box_z3.tex}
+\input{fig/box_side.tex}
+
+\section{The Hamiltonian}\label{sec:ham}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ham}]
+(a) Let $H_I$ be the part of $H_{d,L}$ built from the links with directions in $I$ and the plaquettes with both directions in $I$. A direction lies in $r=\binom{d-1}{m-1}$ sets $I$ and a pair in $\binom{d-2}{m-2}$, so
+\[
+H_{d,L}(h,\beta)=\sum_{|I|=m}H_I\Bigl(\frac hr,\frac{\beta}{\binom{d-2}{m-2}}\Bigr)=\frac1r\sum_{|I|=m}H_I\bigl(h,\beta'\bigr),\qquad\beta'=\frac{d-1}{m-1}\,\beta .
+\]
+Each $H_I(h,\beta')$ is a sum of $L^{d-m}$ commuting copies of $H_{m,L}(h,\beta')$. The bottom of the spectrum of a sum of operators is at least the sum of the bottoms, so $E_{d,L}(h,\beta)\ge(d/m)L^{d-m}E_{m,L}(h,\beta')$, and the count of plaquettes is as before.
+
+(b) By the Feynman--Kac formula, $\Tr e^{-H_{d,L}/T}$ equals $\Tr e^{-h\sum C/2T}$ times the mean of $\exp\bigl(-\int_0^{1/T}\beta\sum_p(1-\phi(U_p(s)))\,ds\bigr)$, where the paths $U_{x,k}(s)$ are independent loops of the free motion on $G$. Apply Lemma~\ref{lem:finner} with $y_k$ the collection of the paths of all links in the direction $k$, in the same way as in the proof of Theorem~\ref{thm:mono}. The traces of the free parts cancel, because $(d/m)L^{d-m}$ times the number of links of the $m$-dimensional box is the number of links of the $d$-dimensional one.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hamstrict}]
+The argument is that of Theorem~\ref{thm:strict}, with a gain at each chosen link once in each stretch of imaginary time. Let $0<T\le1$, $\beta=c/(d-1)$ and $\gamma=\beta/\binom{d-2}{m-2}$, let $\mu$ be the law of the loops $U_{x,k}(s)$, $0\le s\le1/T$, and put $F_I=\exp\bigl(\gamma\int_0^{1/T}\sum\phi(U_p(s))\,ds\bigr)$, the sum being over the plaquettes with directions in $I$. By the computation in the proof of Theorem~\ref{thm:ham}(b) it is enough to find $\kappa>0$, independent of $L$ and $T$, such that
+\[
+\int\prod_IF_I\,d\mu\le(1-\kappa)^{|W|\,n_T}\prod_I\Bigl(\int F_I^{\,r}\,d\mu\Bigr)^{1/r}.
+\]
+
+\emph{Blocks.}\phantomsection\label{def:J} Let $n_T=\lfloor1/T\rfloor$ and $\tau=1/(Tn_T)\in[1,2)$, and cut the time circle into the intervals $J_t=[t\tau,(t+1)\tau]$, $0\le t<n_T$. Let $W$ and $N(w)$ be as in the proof of Theorem~\ref{thm:strict}, and let $v$ consist of the paths of all links outside $W$ and of the values $U_w(t\tau)$, $w\in W$. Given $v$, the pieces of the paths $U_w$ on the intervals $J_t$ are independent bridges of the free motion, and
+\[
+F_I=C_I(v)\prod_{w\in W}\prod_tf_{I,w,t},\qquad f_{I,w,t}=\exp\Bigl(\gamma\int_{J_t}\sum_p\phi(U_p(s))\,ds\Bigr),
+\]
+the sum being over the plaquettes of $S_I$ which contain $w$. Define $\delta_{w,t}\ge0$ by
+\[
+\mathbb E_{\rm br}\prod_{I\ni1}f_{I,w,t}=(1-\delta_{w,t})\prod_{I\ni1}\bigl(\mathbb E_{\rm br}f_{I,w,t}^{\,r}\bigr)^{1/r},
+\]
+where $\mathbb E_{\rm br}$ is the mean over the bridge of $U_w$ on $J_t$. With $\bar F_I=\mathbb E[F_I^{\,r}\,|\,v]^{1/r}$ we get $\mathbb E[\prod_IF_I\,|\,v]=\prod_I\bar F_I\prod_{w,t}(1-\delta_{w,t})$. Let $Y=\mathbb E\prod_I\bar F_I$ and let $\mathbb Q$ be the law of $\mu$ weighted by $Y^{-1}\prod_I\bar F_I$. The function $\bar F_I$ depends only on the paths, or for $w$ the values $U_w(t\tau)$, in the directions in $I$, and $\mathbb E\bar F_I^{\,r}=\mathbb EF_I^{\,r}$. These variables are independent for different directions, so Lemma~\ref{lem:finner} gives $Y\le\prod_I(\mathbb EF_I^{\,r})^{1/r}$.
+
+\emph{The factor gained.} Condition further on the values at the times $t\tau$ of the links in the sets $N(w)$. Under $\mu$ the pieces of these links on the intervals $J_t$ are then independent bridges. The weight $\prod_I\bar F_I$ splits into factors, and the factor which involves the pieces of $N(w)$ on $J_t$ is the exponential of a function bounded by $\tau B\le2B$, with $B$ as in the proof of Theorem~\ref{thm:strict}. So under $\mathbb Q$ the pieces for different $(w,t)$ are still independent, with a density at least $e^{-4B}$ with respect to the bridges. Hence
+\[
+\mathbb E_{\mathbb Q}\prod_{w,t}(1-\delta_{w,t})\le(1-\kappa)^{|W|n_T},\qquad\kappa=e^{-4B}\inf\mathbb E^0\delta_{w,t},
+\]
+where $\mathbb E^0$ is the mean over the bridges of the links of $N(w)$ on $J_t$, and the infimum is over $\tau\in[1,2]$, the values of $w$ and of $N(w)$ at the two ends of $J_t$, and the shapes of $N(w)$.
+
+\emph{The gain is not zero.} The laws of the bridges depend continuously on their ends and on $\tau$, and $\delta_{w,t}$ is a continuous function of the paths of $N(w)$ and of the data of the bridge of $U_w$. So $\mathbb E^0\delta_{w,t}$ is continuous on a compact set, and it is enough to see that it is positive at each point. Take $k$, $I$, $J$ and $\alpha$ as in the proof of Theorem~\ref{thm:strict}, and $g_0$ such that $\psi(g)=\alpha\,\phi(g)+\phi(gg_0^{-1})$ is not constant; the last part of that proof shows that there is such a $g_0$. Take paths of the links of $N(w)$ with the given ends which on the middle third of $J_t$ are equal to $1$, except that the link in the direction $k$ at the site of $w$ is equal to $g_0$ there. Since $G$ is connected, or since the steps of the walk generate the finite group, these paths lie in the support of the bridges. On the middle third, $\ln f_{I,w,t}-\ln f_{J,w,t}$ grows at the rate $\gamma\,\psi(U_w(s))$. Now take two paths of $U_w$ with the given ends which agree on the outer thirds, and which stay during almost all of the middle third at $g_1$ and at $g_2$, where $\psi(g_1)\ne\psi(g_2)$. They give different values of $\ln f_{I,w,t}-\ln f_{J,w,t}$. Both lie in the support of the bridge, so $f_{I,w,t}/f_{J,w,t}$ is not constant, H\"older's inequality is strict, and $\delta_{w,t}>0$ for these paths of $N(w)$ and for all paths near them. So $\mathbb E^0\delta_{w,t}>0$.
+
+\emph{End of the proof.} Since $|W|\ge(L/10)^d$, $n_T\ge1/(2T)$ and $(d-1)/P_d\ge2/(dL^d)$, part (b) follows with $\eta=-10^{-d}d^{-1}\ln(1-\kappa)$. Multiplying (b) by $T$ and letting $T\to0$ gives (a).
+\end{proof}
+
+The ground state of $H_{d,L}$ is unique and positive, hence gauge invariant, so (a) is a statement about the gauge invariant theory. The trace in (b) is over all states, that is, it includes every configuration of static charges.
+
+\subsection{Two curves}
+On\phantomsection\label{def:hp} the periodic lattice each link of a two-dimensional box lies in two plaquettes, and with open boundary in at most two. Giving half of its electric term to each of them splits $H_{2,L}$ into one-plaquette operators (with open boundary there is some of it to spare)
+\[
+h_p=\frac h4\sum_{l\in\partial p}C_l+c\bigl(1-\phi(U_p)\bigr),
+\]
+so that, by Theorem~\ref{thm:ham}(a), on the periodic lattice $e_{d,L}(c/(d-1))\ge e_{2,L}(c)\ge\tfrac12\inf\mathrm{spec}\,h_p$. In the other direction, Theorem~\ref{thm:hammf} says that $e_{d,L}(c/(d-1))\le e_{\rm MF}(c)$. For $\mathbb Z_2$ and $U(1)$ one may take $f$ real and even, so that
+\[
+e_{\rm MF}(c)=\inf_{\|f\|=1}\Bigl(\frac h2\langle f,Cf\rangle+\frac c2\bigl(1-m_f^4\bigr)\Bigr),\qquad m_f=\int\phi\,|f|^2 .
+\]
+Both sides are independent of $d$ and of $L$. For\phantomsection\label{def:theta} $U(1)$ with $C=-d^2/d\theta^2$ and $\phi=\cos\theta$ the gauge invariant functions of $h_p$ depend on the plaquette angle $\theta$, and $h_p=-h\,d^2/d\theta^2+c(1-\cos\theta)$, an operator of Mathieu type. For $\mathbb Z_2$ with $C=2(1-\sigma^x)$ it is a two by two matrix, and $\tfrac12\inf\mathrm{spec}\,h_p=\tfrac12\bigl(c+2h-\sqrt{c^2+4h^2}\bigr)$. The two curves and their difference are drawn in Figures~\ref{fig:ham_u1} to~\ref{fig:ham_width}, and Figure~\ref{fig:ham_cube} tests Theorem~\ref{thm:ham}(a) on the cube. By Theorem~\ref{thm:hammf} the upper curve is the limit $d\to\infty$.
+
+\subsection{The limit of the ground energy}
+\begin{proof}[Proof of Theorem~\ref{thm:hammf}]
+\emph{Upper bound.} Take the product of one-link wave functions, equal to $f$ on the links at even sites and to $g\mapsto f(g^{-1})$ on those at odd sites. The electric term has the mean $\frac h2\langle f,Cf\rangle$ on every link, and as in the proof of Theorem~\ref{thm:mfx} every plaquette has $\langle\phi(U_p)\rangle=x_f$.
+
+\phantomsection\label{def:loop}\emph{Lower bound.} Let $0<T\le1$, let $\lambda_T$ be the law of the loop of length $1/T$ of the free motion generated by $\frac h2C$, and put $\tau(T)=\ln\Tr_{L^2(G)}e^{-hC/2T}$. By the Feynman--Kac formula
+\[
+\Tr e^{-H_{d,L}/T}=e^{n\tau(T)-\beta P_d/T}\int e^{\beta\sum_p\int_0^{1/T}\phi(U_p(s))ds}\,d\lambda_T^n ,
+\]
+and $E_{d,L}\ge-T\ln\Tr e^{-H_{d,L}/T}$. Apply Lemma~\ref{lem:product} with $\Omega$ the space of loops, $\Phi_p=T\int_0^{1/T}\phi(U_p(s))\,ds$ and $c/T$ in place of $c$. For a product measure, H\"older's inequality for the trace at each time $s$ shows that the supremum is at most $nF_T$, where, with $x_\rho(s)=x$ of the law of $U(s)$ under $\rho$,
+\[
+F_T=\sup_\rho\Bigl(\frac c2\int_0^{1/T}x_\rho(s)\,ds-\mathrm{KL}(\rho\,\|\,\lambda_T)\Bigr).
+\]
+Since $\beta P_d/n=c/2$ this gives
+\begin{equation}\label{eq:hamlow}
+e_{d,L}\ge\frac c2-T\tau(T)-TF_T-\frac{2c+12c^{3/2}T^{-1/2}}{(d-1)^{1/5}} .
+\end{equation}
+
+\emph{The one-link problem.} The function $M\mapsto\tr(M^*MM^*M)$ is convex, so it is the maximum over matrices $A$ of $4\,\mathrm{Re}\,\tr((AA^*A)^*M)-3\tr(A^*AA^*A)$, attained at $A=M$; one may restrict to $\|A\|\le1$ when $\|M\|\le1$. Put $V_A(g)=(2c/\dim R)\,\mathrm{Re}\,\tr((AA^*A)^*R(g))$ and $a(A)=(3c/2\dim R)\tr(A^*AA^*A)$, so that $|V_A|\le2c$. Choosing $A(s)$ equal to the mean of $R(U(s))$ under $\rho$, and then using the variational formula for $\ln\int e^{\int V}d\lambda_T$, we find
+\[
+F_T\le\sup_{A(\cdot)}\Bigl(\ln\int e^{\int_0^{1/T}V_{A(s)}(U(s))ds}d\lambda_T-\int_0^{1/T}a(A(s))\,ds\Bigr).
+\]
+The integral over loops is the trace of the time ordered exponential of $-(\frac h2C-V_{A(s)})$, divided by $e^{\tau(T)}\ge1$. Let $E(s)$ be the bottom of the spectrum of $\frac h2C-V_{A(s)}$, a number in $[-2c,2c]$. Bounding the norm of the ordered exponential over $[1,1/T]$ by $\exp(-\int_1^{1/T}E)$, and the trace norm of the part over $[0,1]$ by $e^{2c+\tau(1)}$ (split it at time $1/2$; the kernel of each half is at most $e^{c}$ times the free one, which bounds its Hilbert--Schmidt norm), we get
+\[
+\begin{aligned}
+F_T&\le4c+\tau(1)+\sup_{A(\cdot)}\int_0^{1/T}\bigl(-E(s)-a(A(s))\bigr)ds\\
+&\le4c+\tau(1)+\frac1T\sup_A\bigl(-E_A-a(A)\bigr).
+\end{aligned}
+\]
+Now $-E_A=\sup_{\|f\|=1}\bigl(\int V_A|f|^2-\frac h2\langle f,Cf\rangle\bigr)$, and by the same convexity identity $\sup_A\bigl(\int V_A|f|^2-a(A)\bigr)=\frac c2x_f$. Therefore $\sup_A(-E_A-a(A))=\sup_f(\frac c2x_f-\frac h2\langle f,Cf\rangle)=\frac c2-e_{\rm MF}(c)$.
+
+\emph{Conclusion.} Inserting this in \eqref{eq:hamlow} and using $\tau(T)\le\tau(1)$ gives
+\[
+e_{d,L}\ge e_{\rm MF}(c)-T\bigl(4c+2\tau(1)\bigr)-\frac{2c+12c^{3/2}T^{-1/2}}{(d-1)^{1/5}},
+\]
+and $T=(d-1)^{-2/15}$ gives the theorem.
+\end{proof}
+
+The\phantomsection\label{def:cH} average plaquette of the ground state therefore jumps too. Let $\lambda_1$ be the smallest non-zero eigenvalue of $C$, and let $R$ have no invariant vector. For a unit vector $f$ one finds $\|\int R|f|^2\|\le2(2\langle f,Cf\rangle/\lambda_1)^{1/2}$, so that $cx_f>h\langle f,Cf\rangle$ forces $x_f>(h\lambda_1/8c)^2$. The argument of Corollary~\ref{cor:first}, applied to the concave functions $e_{d,L}$, then gives a number $c_H>0$ such that the average plaquette of the ground state tends to $0$ for $c<c_H$ and is in the limit at least $(h\lambda_1/8c)^2$ for $c>c_H$.
+
+\input{fig/ham_u1.tex}
+\input{fig/ham_z2.tex}
+\input{fig/ham_width.tex}
+\input{fig/ham_cube.tex}
+
+\section{What a simulation would see}\label{sec:exp}
+
+Quantum processors now prepare states of $\mathbb Z_2$ lattice gauge theory in two space dimensions \cite{Cochran}. For such experiments the bounds of Section~\ref{sec:ham} are certificates which need no classical simulation: the electric and plaquette energy of any state of a box, periodic or open, is at least $\inf\mathrm{spec}\,h_p$ times the number of plaquettes, so a measured value below this is a measurement error. The experiment's Hamiltonian also has vertex terms and a field on the links \cite{Cochran}; they are not counted here. On a periodic lattice this says that the electric and plaquette energy per link is at least $\tfrac12\inf\mathrm{spec}\,h_p$, and a measured value of it above $e_{\rm MF}$ shows that the prepared state is worse than a state with no entanglement at all. The same floor serves in three space dimensions and higher, with the coupling rescaled by $d-1$ and the number of plaquettes divided by $d-1$, and Theorem~\ref{thm:ham}(a) says that at matched coupling the ground energy per link of the three-dimensional model cannot be below that of the two-dimensional one. In Monte Carlo work, \eqref{eq:planes} and the lower bound of Theorem~\ref{thm:mfx} are checks on a free energy obtained by integration in $\beta$.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item What is the true rate in Theorems~\ref{thm:mfx} and~\ref{thm:hammf}? The $1/d$ expansion \cite{DZ} suggests $d^{-1}$; for two body interactions on general graphs of degree $d$ the known exponents are $1/3$ for spins with finitely many values \cite{JKR} and $1/2$ for Ising spins \cite{Augeri}, and the error is $O(1/d)$ for reflection positive nearest neighbour spin models on $\mathbb Z^d$ \cite{BiskupChayes}. Lemma~\ref{lem:product} loses in two places: the conditioning on the other links of a plaquette costs the factor $q^{-2}$, and Pinsker's inequality takes a square root. For $\mathbb Z_2$ gauge theory, Theorem 2.6 of the arXiv version of \cite{Augeri} bounds the error by a constant times the mean width of the set of gradients of the action. Is that width of order $nd^{-1/2}$? This would improve the exponent $1/5$ to $1/2$.
+\item Is the transition of Corollary~\ref{cor:first} a true first order transition at a finite dimension? Our bounds hold up to an error of order $d^{-1/5}$, which cannot show that the derivative of $q_d$ has a jump at finite $d$; a contour argument would be needed.
+\item Is the exponent $1/(k+1)$ of Lemma~\ref{lem:hyper} optimal? For Ising spins and $k=2$ it is not. For $p\ge1$, is the transition of Corollary~\ref{cor:forms} of first order at a finite dimension?
+\item Is the average plaquette $u_{d}(c/(d-1))$ monotone in $d$? Theorem~\ref{thm:mono} compares integrals of $u_d$ over $(0,c)$. H\"older's inequality says nothing about derivatives, so a correlation inequality would be needed, and for non-abelian $G$ we know none.
+\item Are there inequalities of the same kind for Wilson loops? A loop variable is a ratio of two partition functions, and Lemma~\ref{lem:finner} bounds both from the same side.
+\item Is Theorem~\ref{thm:ham}(b) true when the trace is taken over gauge invariant states only? Such a trace is an average over gauge transformations of traces twisted by them. For a fixed transformation the lemma applies, but each site of the transformation enters the factors of all pairs of directions, and a second application of H\"older's inequality raises the power.
+\item How large is the gap $\eta$ of Theorem~\ref{thm:strict}? The proof gives a number which is exponentially small in $d$. For Wilson's action and $c>0$, Theorem~\ref{thm:mfx} shows that the gaps $q_n(c)-q_{n+1}(c)$, summed over $n\ge d$, are at most $(4c+24c^{3/2})(d-1)^{-1/5}$.
+\item Is there an analogue for lattice gauge theory with fermions? The fermion determinant is a sum over closed paths which wind through all directions, and Lemma~\ref{lem:finner} needs factors which each depend on few of them.
+\end{enumerate}
+
+\section*{Code and data availability}
+The program \texttt{check.py} computes the exact values of Section~\ref{sec:boxes}, \texttt{check\_forms.py} tests Theorem~\ref{thm:forms} for $\mathbb Z_2$ with $p=0,1,2$, \texttt{bounds.py} the two bounds, and \texttt{figures.py} draws the figures and computes Table~\ref{tab:mf}. No proof depends on them. The programs are at \url{https://github.com/yspennstate/mean-field-theory-for-lattice-gauge-theory}. The paper is part of the Math Brain project, whose public repository is \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}. Its pages are at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program \cite{MathBrainRepo,MathBrainPaper}, which is developed with Claude (Anthropic) and Codex (OpenAI) agents, and uses the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\begingroup\large
+\section*{Declaration of generative AI}
+\par\endgroup
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove mathematical problems. Agents running Claude Sonnet 5.6 (Anthropic), working through Math Brain~\cite{MathBrainRepo,MathBrainPaper} on the Brain framework~\cite{BrainFramework}, formulated and proved the statements, carried out the computations and wrote the programs, the figures and the text of this paper under the author's direction. The inequality used is Finner's \cite{Finner}. Mean field theory for lattice gauge fields is classical \cite{BDI,DZ}. The method of pinning is that of \cite{Montanari,RT,JKR}. The two-dimensional solutions are those of Gross and Witten and of Wadia \cite{GW,Wadia}. The splitting of a ground energy into pieces is Anderson's \cite{Anderson}. Other agents running Claude (Anthropic) read drafts of the paper and checked proofs in it. The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{Anderson} P.~W. Anderson, Limits on the energy of the antiferromagnetic ground state, \emph{Phys. Rev.} \textbf{83} (1951), 1260, \doi{10.1103/PhysRev.83.1260}.
+\bibitem{BDI} R.~Balian, J.~M. Drouffe and C.~Itzykson, Gauge fields on a lattice. II. Gauge-invariant Ising model, \emph{Phys. Rev. D} \textbf{11} (1975), 2098--2103, \doi{10.1103/PhysRevD.11.2098}.
+\bibitem{AugeriLD} F.~Augeri, Nonlinear large deviation bounds with applications to Wigner matrices and sparse Erd\H os--R\'enyi graphs, \emph{Ann. Probab.} \textbf{48} (2020), 2404--2448, \doi{10.1214/20-AOP1427}; arXiv:1810.01558.
+\bibitem{Augeri} F.~Augeri, A transportation approach to the mean-field approximation, \emph{Probab. Theory Related Fields} \textbf{180} (2021), 1--32, \doi{10.1007/s00440-021-01056-2}; arXiv:1903.08021.
+\bibitem{BasakMukherjee} A.~Basak and S.~Mukherjee, Universality of the mean-field for the Potts model, \emph{Probab. Theory Related Fields} \textbf{168} (2017), 557--600, \doi{10.1007/s00440-016-0718-0}.
+\bibitem{BiskupChayes} M.~Biskup and L.~Chayes, Rigorous analysis of discontinuous phase transitions via mean-field bounds, \emph{Comm. Math. Phys.} \textbf{238} (2003), 53--93, \doi{10.1007/s00220-003-0828-2}.
+\bibitem{BH} F.~G. S.~L. Brand\~ao and A.~W. Harrow, Product-state approximations to quantum states, \emph{Comm. Math. Phys.} \textbf{342} (2016), 47--80, \doi{10.1007/s00220-016-2575-1}.
+\bibitem{ChatterjeeDembo} S.~Chatterjee and A.~Dembo, Nonlinear large deviations, \emph{Adv. Math.} \textbf{299} (2016), 396--450, \doi{10.1016/j.aim.2016.05.017}.
+\bibitem{Cochran} T.~A. Cochran and 189 coauthors, Visualizing dynamics of charges and strings in $(2+1)$D lattice gauge theories, \emph{Nature} \textbf{642} (2025), 315--320, \doi{10.1038/s41586-025-08999-9}.
+\bibitem{DZ} J.-M. Drouffe and J.-B. Zuber, Strong coupling and mean field methods in lattice gauge theories, \emph{Phys. Rep.} \textbf{102} (1983), 1--119, \doi{10.1016/0370-1573(83)90034-0}.
+\bibitem{Eldan} R.~Eldan, Gaussian-width gradient complexity, reverse log-Sobolev inequalities and nonlinear large deviations, \emph{Geom. Funct. Anal.} \textbf{28} (2018), 1548--1596, \doi{10.1007/s00039-018-0461-z}.
+\bibitem{FdVOC} P.~A. Faria da Veiga and M.~O'Carroll, On thermodynamic and ultraviolet stability of bosonic lattice QCD models in Euclidean spacetime dimensions $d=2,3,4$, arXiv:1910.03140.
+\bibitem{Finner} H.~Finner, A generalization of H\"older's inequality and some probability inequalities, \emph{Ann. Probab.} \textbf{20} (1992), 1893--1901, \doi{10.1214/aop/1176989534}.
+\bibitem{GW} D.~J. Gross and E.~Witten, Possible third-order phase transition in the large-$N$ lattice gauge theory, \emph{Phys. Rev. D} \textbf{21} (1980), 446--453, \doi{10.1103/PhysRevD.21.446}.
+\bibitem{JKR} V.~Jain, F.~Koehler and A.~Risteski, Mean-field approximation, convex hierarchies, and the optimality of correlation rounding: a unified perspective, \emph{Proc. 51st ACM STOC} (2019), 1226--1236, \doi{10.1145/3313276.3316299}, arXiv:1808.07226.
+\bibitem{Johansson} K.~Johansson, The longest increasing subsequence in a random permutation and a unitary random matrix model, \emph{Math. Res. Lett.} \textbf{5} (1998), 68--82, \doi{10.4310/MRL.1998.v5.n1.a6}.
+\bibitem{KS} J.~Kogut and L.~Susskind, Hamiltonian formulation of Wilson's lattice gauge theories, \emph{Phys. Rev. D} \textbf{11} (1975), 395--408, \doi{10.1103/PhysRevD.11.395}.
+\bibitem{Muller} V.~F. M\"uller, The free energy of lattice gauge theories at large $\beta$, \emph{Nuclear Phys. B} \textbf{205} (1982), 578--584, \doi{10.1016/0550-3213(82)90078-5}.
+\bibitem{KoteckyShlosman} R.~Koteck\'y and S.~B. Shlosman, First-order phase transitions in large entropy lattice models, \emph{Comm. Math. Phys.} \textbf{83} (1982), 493--515, \doi{10.1007/BF01208713}.
+\bibitem{Montanari} A.~Montanari, Estimating random variables from random sparse observations, \emph{Eur. Trans. Telecommun.} \textbf{19} (2008), 385--403, \doi{10.1002/ett.1289}.
+\bibitem{RT} P.~Raghavendra and N.~Tan, Approximating CSPs with global cardinality constraints using SDP hierarchies, \emph{Proc. 23rd ACM-SIAM SODA} (2012), 373--387, \doi{10.1137/1.9781611973099.33}.
+\bibitem{PearceThompson} P.~A. Pearce and C.~J. Thompson, The high density limit for lattice spin models, \emph{Comm. Math. Phys.} \textbf{58} (1978), 131--138, \doi{10.1007/BF01609416}.
+\bibitem{Seiler} E.~Seiler, \emph{Gauge theories as a problem of constructive quantum field theory and statistical mechanics}, Lecture Notes in Physics \textbf{159}, Springer, 1982, \doi{10.1007/3-540-11559-5}.
+\bibitem{Thompson} C.~J. Thompson, Ising model in the high density limit, \emph{Comm. Math. Phys.} \textbf{36} (1974), 255--262, \doi{10.1007/BF01646198}.
+\bibitem{vanEnterShlosman} A.~C.~D. van Enter and S.~B. Shlosman, Provable first-order transitions for nonlinear vector and gauge models with continuous symmetries, \emph{Comm. Math. Phys.} \textbf{255} (2005), 21--32, \doi{10.1007/s00220-004-1286-1}.
+\bibitem{Wadia} S.~R. Wadia, $N=\infty$ phase transition in a class of exactly soluble model lattice gauge theories, \emph{Phys. Lett. B} \textbf{93} (1980), 403--410, \doi{10.1016/0370-2693(80)90353-6}.
+\bibitem{Wilson} K.~G. Wilson, Confinement of quarks, \emph{Phys. Rev. D} \textbf{10} (1974), 2445--2459, \doi{10.1103/PhysRevD.10.2445}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain: the method, with a worked example}, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026, \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section*{Table of notation}\label{app:notation}
+
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}p{0.23\textwidth}p{0.45\textwidth}p{0.11\textwidth}l@{}}
+\toprule
+Symbol & Meaning & Section & Page\\
+\midrule
+\endhead
+$G$, $dg$, $\phi$, $\chi$ & compact group, Haar measure, plaquette function, character & \S\ref{sec:intro} & \hyperref[def:G]{p.~\pageref*{def:G}}\\
+$d$, $L$, $\Lambda$, $x$, $k$, $e_k$ & dimension, side, box, site, direction, unit vector & \S\ref{sec:intro} & \hyperref[def:box]{p.~\pageref*{def:box}}\\
+$U_{x,k}$, $U_p$, $P_d$ & link variable, plaquette product, number of plaquettes & \S\ref{sec:intro} & \hyperref[def:U]{p.~\pageref*{def:U}}\\
+$\beta$, $c=(d-1)\beta$ & coupling and rescaled coupling & \S\ref{sec:intro} & \hyperref[def:c]{p.~\pageref*{def:c}}\\
+$Z_{d,L}$, $z$ & partition function, one-plaquette integral & \S\ref{sec:intro} & \hyperref[def:Z]{p.~\pageref*{def:Z}}\\
+$q_{d,L}$, $q_d$, $q_\infty$ & normalised logarithm, its limits in $L$ and in $d$ & \S\ref{sec:intro} & \hyperref[def:q]{p.~\pageref*{def:q}}\\
+$t$, $m(t)$, $\mathrm{mf}(c)$, $c_*$ & tilt, mean of $\phi$, mean field bound, its transition point & \S\ref{sec:intro}, \S\ref{sec:bounds} & \hyperref[def:mf]{p.~\pageref*{def:mf}}\\
+$h$, $C$, $H_{d,L}$, $H_I$, $E_{d,L}$, $e_d$ & electric coupling, Casimir, Hamiltonian and its part with directions in $I$, ground energy, energy per link & \S\ref{sec:intro}, \S\ref{sec:ham} & \hyperref[def:H]{p.~\pageref*{def:H}}\\
+$\Tr$, $\tr$ & trace on $L^2(G^{\rm links})$, trace of $N\times N$ matrices & \S\ref{sec:intro}, \S\ref{sec:bounds} & \hyperref[def:tr]{p.~\pageref*{def:tr}}\\
+$\eta$ & gap between dimensions & \S\ref{sec:intro} & \hyperref[thm:strict]{p.~\pageref*{thm:strict}}\\
+$W$, $w$, $N(w)$, $v$ & chosen links, one of them, its neighbouring links, all links outside $W$ & \S\ref{sec:proof} & \hyperref[def:W]{p.~\pageref*{def:W}}\\
+$\gamma$, $f_{I,w}$, $C_I$, $\delta_w$, $\bar F_I$ & coupling of a factor, its part at one link, the rest, gain in H\"older, factor after integration & \S\ref{sec:proof} & \hyperref[def:W]{p.~\pageref*{def:W}}\\
+$Y$, $\mathbb Q$, $h_w$, $B$, $\kappa$, $n_0$ & normalisation, measure on $v$, weight at a link, bound, least gain, number of plaquettes & \S\ref{sec:proof} & \hyperref[def:W]{p.~\pageref*{def:W}}\\
+$g_0$, $\ell_j$, $\ell_I$, $\alpha$ & test value of a link, numbers of plaquettes at $w$, exponent & \S\ref{sec:proof} & \hyperref[def:W]{p.~\pageref*{def:W}}\\
+$(\Omega_k,\mu_k)$, $\mu$ & probability spaces and their product & \S\ref{sec:proof} & \hyperref[lem:finner]{p.~\pageref*{lem:finner}}\\
+$\theta$ & plaquette angle for $U(1)$ & \S\ref{sec:ham} & \hyperref[def:theta]{p.~\pageref*{def:theta}}\\
+$T$ & temperature & \S\ref{sec:intro} & \hyperref[thm:ham]{p.~\pageref*{thm:ham}}\\
+$V$, $E$, $\Phi_e$, $k$, $\Delta$, $b$ & points, family of subsets, interaction of a member, size of the members, largest number of members through a point, $b=\beta\Delta$ & \S\ref{sec:hyper} & \hyperref[def:hyp]{p.~\pageref*{def:hyp}}\\
+$x_m(\rho)$, $\mathrm{MF}_p$, $q^{(p)}_{d,L}$, $c_p$ & moment of $\hat\rho$, mean field value for $p$-forms, normalised pressure, its transition point & \S\ref{sec:hyper} & \hyperref[def:hyp]{p.~\pageref*{def:hyp}}\\
+$p$, $Z^{(p)}_{d,L}$, $P^{(p)}_d$, $J$, $y_J$ & degree of the form, its partition function, number of $(p+1)$-cells, set of $p$ directions, variables & \S\ref{sec:intro}, \S\ref{sec:proof} & \hyperref[def:p]{p.~\pageref*{def:p}}\\
+$K$, $\mathcal I$, $I$, $F_I$, $y_k$, $r$ & directions, family of sets, functions, variables, multiplicity & \S\ref{sec:proof} & \hyperref[def:K]{p.~\pageref*{def:K}}\\
+$S_{ij}$, $S_I$, $s$, $m$ & actions by planes and by sets, plaquettes of a slice, smaller dimension & \S\ref{sec:proof} & \hyperref[def:K]{p.~\pageref*{def:K}}\\
+$R$, $\chi$, $\rho$, $\hat\rho$, $\check\rho$ & unitary representation, its character, measure on $G$, mean of $R$ under it, inverted measure & \S\ref{sec:intro}, \S\ref{sec:mf} & \hyperref[def:rho]{p.~\pageref*{def:rho}}\\
+$\mathrm{KL}$, $x(\rho)$, $x_f$, $\mathrm{MF}$, $e_{\rm MF}$ & relative entropy, plaquette mean of a product measure, mean field values & \S\ref{sec:intro} & \hyperref[def:emf]{p.~\pageref*{def:emf}}\\
+$n$, $(\Omega,\lambda)$, $\Phi_p$, $\mu$, $X_l$, $\nu$, $\nu_l$ & number of links, one-link space, interaction, Gibbs measure, its variables, product measure and its factors & \S\ref{sec:mf} & \hyperref[lem:product]{p.~\pageref*{lem:product}}\\
+$S$, $q$, $\epsilon$, $a_{uv}$, $D_l$, $I$, $T_p$ & pinned set, its density and bound, pair information, one-link entropy, mutual information, total correlation & \S\ref{sec:mf} & \hyperref[def:pin]{p.~\pageref*{def:pin}}\\
+$J_t$, $n_T$, $\tau$, $f_{I,w,t}$, $\delta_{w,t}$ & time intervals, their number and length, factor and gain on one of them & \S\ref{sec:ham} & \hyperref[def:J]{p.~\pageref*{def:J}}\\
+$\mathbb E_{\rm br}$, $\mathbb E^0$, $\psi$, $g_1$, $g_2$ & means over bridges, test function and test values & \S\ref{sec:ham} & \hyperref[def:J]{p.~\pageref*{def:J}}\\
+$\tau$, $\lambda_T$, $F_T$, $A$, $V_A$, $a(A)$, $E_A$ & one-link partition function, loop law, one-link problem, auxiliary matrix, potential, constant, bottom of spectrum & \S\ref{sec:ham} & \hyperref[def:loop]{p.~\pageref*{def:loop}}\\
+$C_1$, $c_*$, $c_H$, $\lambda_1$ & constant, transition points, spectral gap of $C$ & \S\ref{sec:intro}, \S\ref{sec:ham} & \hyperref[def:cH]{p.~\pageref*{def:cH}}\\
+$u_{d,L}$, $g$ & mean plaquette, $\ln Z_{d,L}/P_d$ & \S\ref{sec:bounds} & \hyperref[cor:plaq]{p.~\pageref*{cor:plaq}}\\
+$N$, $w$ & size of the matrices of $U(N)$, Gross--Witten--Wadia free energy & \S\ref{sec:intro}, \S\ref{sec:bounds} & \hyperref[def:N]{p.~\pageref*{def:N}}\\
+$n_1$ & number of links of the box & \S\ref{sec:drop} & \hyperref[def:n1]{p.~\pageref*{def:n1}}\\
+$\beta_{ij}$, $P_{ij}$, $\omega_{ij}$, $a$, $b$ & couplings and numbers of plaquettes by plane, weights & \S\ref{sec:proof} & \hyperref[rem:aniso]{p.~\pageref*{rem:aniso}}\\
+$h_p$, $f$, $m_f$ & one-plaquette operator, one-link wave function, its mean of $\phi$ & \S\ref{sec:ham} & \hyperref[def:hp]{p.~\pageref*{def:hp}}\\
+\bottomrule
+\end{longtable}
+\end{document}
