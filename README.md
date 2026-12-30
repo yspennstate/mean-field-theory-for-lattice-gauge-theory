@@ -1,5 +1,7 @@
 # Mean field theory is exact for lattice gauge theory in high dimensions
 
+Paper: [mean-field-theory-for-lattice-gauge-theory.pdf](mean-field-theory-for-lattice-gauge-theory.pdf)
+
 Yitzchak Shmalo
 
 Wilson's lattice gauge theory in d dimensions with any compact group, at fixed c = (d-1) beta. The
